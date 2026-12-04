@@ -62,14 +62,11 @@ export function AboutStudioSection() {
   return (
     <section className="relative w-full bg-ice-mist py-7 text-midnight-teal sm:py-8 lg:py-9">
       {/* Subtle Coral-to-Crimson accent line at top edge */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-ocean-teal via-aqua-splash to-transparent opacity-50"
-      />
+      <div aria-hidden="true" className="section-top-accent opacity-50" />
 
       <div className="w-full px-2 sm:px-6 lg:px-16 xl:px-12">
         {/* Top Editorial Index Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-mist-border pb-5 text-[12px] font-semibold uppercase tracking-[0.16em]">
+        <div className="editorial-index-bar">
           <span className="text-ocean-teal">Behind the build</span>
           <Link
             href="/about"
@@ -254,13 +251,13 @@ export function AboutStudioSection() {
 
           {/* Right: Editorial Story + Synced 3 Principles */}
           <div className="lg:col-span-6">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-muted">
+            <p className="editorial-kicker text-slate-muted">
               Our studio philosophy
             </p>
 
-            <h2 className="mt-4 text-[36px] font-bold leading-[1.08] tracking-[-0.025em] text-midnight-teal sm:text-[48px] lg:text-[52px]">
+            <h2 className="editorial-heading mt-4 text-midnight-teal">
               Good software starts{" "}
-              <span className="bg-gradient-to-r from-ocean-teal to-aqua-splash bg-clip-text text-transparent">
+              <span className="text-coral-gradient">
                 with understanding.
               </span>
             </h2>

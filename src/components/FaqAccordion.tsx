@@ -25,13 +25,17 @@ export function FaqAccordion() {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="flex w-full items-center justify-between gap-4 py-1 text-left text-[20px] font-medium leading-[1.35] text-midnight-teal transition-colors hover:text-ocean-teal sm:text-[22px]"
+                className="group flex w-full cursor-pointer items-center justify-between gap-4 py-1 text-left text-[19px] font-semibold leading-[1.35] text-midnight-teal transition-colors hover:text-ocean-teal sm:text-[21px]"
               >
                 <span>{item.question}</span>
                 <motion.span
                   animate={{ rotate: isOpen ? 45 : 0 }}
                   transition={{ duration: prefersReduced ? 0 : 0.2 }}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-mist-border bg-white text-midnight-teal"
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                    isOpen
+                      ? "border-aqua-splash bg-aqua-splash/10 text-ocean-teal"
+                      : "border-mist-border bg-white text-midnight-teal group-hover:border-aqua-splash/60 group-hover:text-ocean-teal"
+                  }`}
                   aria-hidden="true"
                 >
                   <Plus className="h-4 w-4" />

@@ -334,14 +334,11 @@ export function ServicesHoverDeck() {
   return (
     <section id="services" className="relative w-full bg-soft-white py-7 text-midnight-teal sm:py-8 lg:py-10">
       {/* Subtle Coral-to-Crimson accent line at top edge */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-aqua-splash to-ocean-teal opacity-50"
-      />
+      <div aria-hidden="true" className="section-top-accent opacity-50" />
 
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
         {/* Top Editorial Index Bar (matching Section 02 rhythm) */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-mist-border pb-5 text-[12px] font-semibold uppercase tracking-[0.16em]">
+        <div className="editorial-index-bar">
           <span className="text-ocean-teal">What we build</span>
           <Link
             href="/services"
@@ -358,12 +355,12 @@ export function ServicesHoverDeck() {
         {/* Asymmetric Editorial Header */}
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="lg:col-span-7">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-muted">
+            <p className="editorial-kicker text-slate-muted">
               Five core capabilities
             </p>
             <h2 className="mt-4 text-[38px] font-bold leading-[1.06] tracking-[-0.025em] text-midnight-teal sm:text-[50px] lg:text-[56px]">
               What can we{" "}
-              <span className="bg-gradient-to-r from-ocean-teal to-aqua-splash bg-clip-text text-transparent">
+              <span className="text-coral-gradient">
                 build for you?
               </span>
             </h2>

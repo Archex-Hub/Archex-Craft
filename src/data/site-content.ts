@@ -1,7 +1,8 @@
 export const NAV_LINKS = [
   { label: "Services", href: "/services" },
-  { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
+  { label: "About", href: "/about" },
 ] as const;
 
 export const CONTACT_EMAIL = "hello@archexweb.in";

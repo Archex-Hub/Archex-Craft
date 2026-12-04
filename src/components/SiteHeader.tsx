@@ -73,17 +73,6 @@ export function SiteHeader() {
               </Link>
             );
           })}
-
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-1.5 rounded-xl bg-cta-gradient px-3.5 py-1.5 text-[14px] font-semibold text-white shadow-sm transition-transform duration-200 hover:-translate-y-0.5"
-          >
-            <span>Let&apos;s Talk</span>
-            <ArrowUpRight
-              className="h-4 w-4 text-aqua-splash transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </Link>
         </nav>
 
         {/* Mobile menu toggle */}
@@ -129,14 +118,6 @@ export function SiteHeader() {
                   </Link>
                 );
               })}
-              <Link
-                href="/contact"
-                onClick={() => setMenuOpen(false)}
-                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-cta-gradient px-4 py-2.5 text-[14px] font-semibold text-white"
-              >
-                <span>Let&apos;s Talk</span>
-                <ArrowUpRight className="h-4 w-4 text-aqua-splash" aria-hidden="true" />
-              </Link>
             </nav>
           </motion.div>
         )}

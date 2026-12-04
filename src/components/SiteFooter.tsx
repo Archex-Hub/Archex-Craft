@@ -6,8 +6,9 @@ import { CONTACT_EMAIL } from "@/data/site-content";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-dark-surface bg-midnight-teal text-white">
-      <div className="grid w-full gap-12 px-6 py-14 sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-16 xl:px-20">
+    <footer className="relative border-t border-dark-surface bg-midnight-teal text-white">
+      <div aria-hidden="true" className="section-top-accent opacity-45" />
+      <div className="grid w-full gap-6 px-2 py-6 sm:px-6 sm:py-10 lg:grid-cols-12 lg:gap-10 lg:px-8 xl:px-12">
         {/* Left Brand + Positioning + Capabilities Pill */}
         <div className="lg:col-span-5">
           <Link
@@ -41,7 +42,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
           {/* Explore */}
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90">
+            <h3 className="editorial-overline text-white/90">
               Explore
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/70">
@@ -82,7 +83,7 @@ export function SiteFooter() {
 
           {/* Archex Ecosystem */}
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90">
+            <h3 className="editorial-overline text-white/90">
               Archex Ecosystem
             </h3>
             <div className="mt-4">
@@ -106,7 +107,7 @@ export function SiteFooter() {
 
           {/* Let's Talk */}
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90">
+            <h3 className="editorial-overline text-white/90">
               Let&apos;s Talk
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/70">
@@ -131,7 +132,7 @@ export function SiteFooter() {
 
           {/* Legal */}
           <div>
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90">
+            <h3 className="editorial-overline text-white/90">
               Legal
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/70">

@@ -33,14 +33,11 @@ export function PromiseSection() {
   return (
     <section className="relative w-full bg-soft-white py-6 text-midnight-teal sm:py-8 lg:py-12">
       {/* Subtle Coral-to-Crimson accent line at top edge */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-ocean-teal via-aqua-splash to-transparent opacity-60"
-      />
+      <div aria-hidden="true" className="section-top-accent" />
 
       <div className="w-full px-2 sm:px-4 lg:px-8 xl:px-12">
         {/* Top Editorial Index Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 text-[12px] font-semibold uppercase tracking-[0.16em]">
+        <div className="editorial-index-bar border-b-0">
           <span className="text-ocean-teal">Why Archex Craft</span>
           <Link
             href="/about"

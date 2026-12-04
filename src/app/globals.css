@@ -110,6 +110,37 @@ body {
   background: linear-gradient(135deg, #D93848 0%, #FF5A3D 55%, #FF845E 100%);
 }
 
+@layer components {
+  .section-top-accent {
+    @apply pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-ocean-teal via-aqua-splash to-transparent opacity-60;
+  }
+
+  .editorial-index-bar {
+    @apply flex flex-wrap items-center justify-between gap-4 border-b border-mist-border pb-5 text-[12px] font-semibold uppercase tracking-[0.16em];
+  }
+
+  .editorial-kicker {
+    @apply text-[12px] font-semibold uppercase tracking-[0.16em];
+  }
+
+  .editorial-overline {
+    @apply text-[11px] font-semibold uppercase tracking-[0.16em];
+  }
+
+  .editorial-heading {
+    @apply text-[36px] font-bold leading-[1.08] tracking-[-0.025em] sm:text-[46px] lg:text-[52px];
+  }
+
+  .text-coral-gradient {
+    @apply bg-gradient-to-r from-ocean-teal to-aqua-splash bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[14px] font-semibold text-white shadow-lg shadow-black/20 transition-transform duration-200 hover:-translate-y-0.5;
+    background: linear-gradient(135deg, #D93848 0%, #FF5A3D 55%, #FF845E 100%);
+  }
+}
+
 /* Restrained Glassmorphism */
 .glass-nav {
   background: rgba(20, 11, 28, 0.94);

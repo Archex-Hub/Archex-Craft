@@ -38,13 +38,11 @@ export function HeroInteractiveStage() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
       >
-        {/* Left gallery plum light & vertical shadow band */}
+        {/* Left gallery plum light */}
         <div className="absolute -top-20 -left-32 h-[120%] w-[42%] bg-gradient-to-r from-[#531E5C]/35 via-[#2D143B]/15 to-transparent blur-2xl" />
-        <div className="absolute inset-y-0 left-[14%] w-24 bg-gradient-to-r from-black/25 to-transparent blur-xl" />
 
         {/* Right gallery warm wine-coral ambient wash */}
         <div className="absolute -top-10 -right-28 h-[115%] w-[44%] bg-gradient-to-l from-[#9B2C3E]/32 via-[#5B1D40]/15 to-transparent blur-2xl" />
-        <div className="absolute inset-y-0 right-[14%] w-24 bg-gradient-to-l from-black/25 to-transparent blur-xl" />
 
         {/* Static tactile paper/material grain (zero animation cost) */}
         <svg className="absolute inset-0 h-full w-full opacity-[0.04] mix-blend-soft-light">
@@ -114,16 +112,8 @@ export function HeroInteractiveStage() {
         aria-hidden="true"
         className="pointer-events-none absolute bottom-10 left-8 z-10 hidden items-center gap-3 text-[10px] font-medium uppercase tracking-[0.2em] text-white/35 lg:flex xl:left-12"
       >
-        <span className="rotate-180 [writing-mode:vertical-rl]">01 — 06</span>
         <span className="h-8 w-px bg-white/15" />
       </div>
-
-      <p
-        aria-hidden="true"
-        className="pointer-events-none absolute right-8 bottom-10 z-10 hidden text-right text-[10px] font-medium uppercase tracking-[0.18em] text-white/35 lg:block xl:right-12"
-      >
-        Surface 01 / Aubergine · Coral
-      </p>
 
       {/* Interactive Prismatic Atlas + Connected Core */}
       <HeroPrismaticAtlas interactive={interactive3D} />

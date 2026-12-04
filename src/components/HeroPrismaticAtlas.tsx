@@ -89,7 +89,11 @@ export function HeroPrismaticAtlas({ interactive = false }: { interactive?: bool
       coralKey.position.set(5, 4, 5);
       scene.add(coralKey);
 
-      const innerLight = new THREE.PointLight(0xff7a59, 3.0, 9);
+      const rimLight = new THREE.DirectionalLight(0xd99bff, 1.45);
+      rimLight.position.set(-5, -3, -4);
+      scene.add(rimLight);
+
+      const innerLight = new THREE.PointLight(0xff7a59, 3.2, 9);
       innerLight.position.set(0, 0, 0);
       scene.add(innerLight);
 
@@ -151,31 +155,34 @@ export function HeroPrismaticAtlas({ interactive = false }: { interactive?: bool
       const panelGeo = buildTrianglePanelGeometry();
       const panelMat = new THREE.MeshStandardMaterial({
         color: 0xffffff,
-        roughness: 0.36,
-        metalness: 0.55,
+        emissive: new THREE.Color(0x3a184f),
+        emissiveIntensity: 0.28,
+        roughness: 0.28,
+        metalness: 0.12,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.34,
+        depthWrite: false,
       });
 
       const instancedPanels = new THREE.InstancedMesh(panelGeo, panelMat, faceCount);
 
-      // Passive (soft blended) vs Interactive (dramatic dark & bold) facet palettes
+      // Passive (airy translucent plum) vs Interactive (luminous jewel plum & coral) facet palettes
       const passivePalette = [
-        new THREE.Color(0x4b2464), // Soft Royal Plum
-        new THREE.Color(0x5c2e78), // Luminous Plum
-        new THREE.Color(0x3c1d52), // Muted Aubergine
-        new THREE.Color(0x6d3880), // Mauve Plum
-        new THREE.Color(0xa64663), // Dusty Rose (selective)
-        new THREE.Color(0xd96857), // Soft Coral (selective)
+        new THREE.Color(0x6e358f), // Luminous Plum
+        new THREE.Color(0x8242a6), // Translucent Violet-Plum
+        new THREE.Color(0x5c2b78), // Soft Aubergine
+        new THREE.Color(0x944ea6), // Mauve Plum
+        new THREE.Color(0xc95472), // Dusty Rose (selective)
+        new THREE.Color(0xff7659), // Soft Coral (selective)
       ];
 
       const activePalette = [
-        new THREE.Color(0x241030), // Deep Aubergine
-        new THREE.Color(0x361848), // Royal Plum
-        new THREE.Color(0x1b0b26), // Velvet Dark
-        new THREE.Color(0x4a1d57), // Satin Plum
-        new THREE.Color(0xd93848), // Crimson Rose (selective)
-        new THREE.Color(0xff5a3d), // Vermilion Coral (selective)
+        new THREE.Color(0x5b2878), // Rich Plum
+        new THREE.Color(0x733694), // Royal Plum
+        new THREE.Color(0x4b2066), // Velvet Plum
+        new THREE.Color(0x864099), // Satin Mauve
+        new THREE.Color(0xe0485a), // Crimson Rose (selective)
+        new THREE.Color(0xff6b4a), // Vermilion Coral (selective)
       ];
 
       const facetPassiveColors: THREE.Color[] = [];
@@ -197,9 +204,9 @@ export function HeroPrismaticAtlas({ interactive = false }: { interactive?: bool
       // 2. Precision Edge Lattice Frame
       const frameEdges = new THREE.EdgesGeometry(baseIco, 1);
       const frameMat = new THREE.LineBasicMaterial({
-        color: 0xff9e8d,
+        color: 0xffa696,
         transparent: true,
-        opacity: 0.22,
+        opacity: 0.28,
       });
       const frameLines = new THREE.LineSegments(frameEdges, frameMat);
       frameLines.scale.setScalar(1.015);
@@ -212,9 +219,9 @@ export function HeroPrismaticAtlas({ interactive = false }: { interactive?: bool
       const coreIco = new THREE.IcosahedronGeometry(0.96, 1);
       const coreEdges = new THREE.EdgesGeometry(coreIco, 1);
       const coreLineMat = new THREE.LineBasicMaterial({
-        color: 0xff5a3d,
+        color: 0xff6b4d,
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.68,
       });
       const coreLines = new THREE.LineSegments(coreEdges, coreLineMat);
       coreGroup.add(coreLines);
@@ -411,18 +418,19 @@ export function HeroPrismaticAtlas({ interactive = false }: { interactive?: bool
           }
         }
 
-        // Smoothly transition between soft passive mode and dramatic dark interactive mode
+        // Smoothly transition between airy passive mode and luminous interactive mode
         const targetBlend = interactiveRef.current ? 1 : 0;
         const blendDiff = targetBlend - interactiveBlend;
         const blendChanging = Math.abs(blendDiff) > 0.002;
         if (blendChanging) {
           interactiveBlend += blendDiff * 0.1;
           atlasGroup.scale.setScalar(1 + interactiveBlend * 0.16);
-          panelMat.opacity = 0.72 + interactiveBlend * 0.26;
-          panelMat.metalness = 0.55 + interactiveBlend * 0.23;
-          panelMat.roughness = 0.36 - interactiveBlend * 0.14;
-          hemi.intensity = 1.55 - interactiveBlend * 0.45;
-          coralKey.intensity = 2.2 + interactiveBlend * 1.3;
+          panelMat.opacity = 0.34 + interactiveBlend * 0.16;
+          panelMat.metalness = 0.12 + interactiveBlend * 0.08;
+          panelMat.roughness = 0.28 - interactiveBlend * 0.06;
+          panelMat.emissiveIntensity = 0.28 + interactiveBlend * 0.08;
+          hemi.intensity = 1.55 - interactiveBlend * 0.2;
+          coralKey.intensity = 2.2 + interactiveBlend * 1.1;
           for (let i = 0; i < faceCount; i++) {
             tmpColor.copy(facetPassiveColors[i]).lerp(facetActiveColors[i], interactiveBlend);
             instancedPanels.setColorAt(i, tmpColor);
