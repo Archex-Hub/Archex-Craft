@@ -6,11 +6,11 @@ import { CONTACT_EMAIL } from "@/data/site-content";
 
 export function SiteFooter() {
   return (
-    <footer className="relative border-t border-dark-surface bg-midnight-teal text-white">
+    <footer className="relative overflow-x-clip border-t border-dark-surface bg-midnight-teal text-white">
       <div aria-hidden="true" className="section-top-accent opacity-45" />
       <div className="site-container grid gap-6 py-6 sm:py-10 lg:grid-cols-12 lg:gap-10">
         {/* Left Brand + Positioning + Capabilities Pill */}
-        <div className="lg:col-span-5">
+        <div className="min-w-0 lg:col-span-5">
           <Link
             href="/"
             className="inline-flex items-center gap-2.5 text-[16px] font-bold tracking-[0.04em] text-white"
@@ -39,7 +39,7 @@ export function SiteFooter() {
         </div>
 
         {/* Right 4-Column Navigation Grid */}
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
+        <div className="grid min-w-0 grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
           {/* Explore */}
           <div>
             <h3 className="editorial-overline text-white/90">

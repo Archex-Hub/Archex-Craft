@@ -54,7 +54,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={`relative w-full ${TONE_CLASSES[tone]} ${padClass} ${className}`.trim()}
+      className={`relative w-full overflow-x-clip ${TONE_CLASSES[tone]} ${padClass} ${className}`.trim()}
     >
       {accent && <div aria-hidden="true" className={accentClass} />}
       <div className={`site-container ${containerClassName}`.trim()}>{children}</div>
@@ -79,7 +79,7 @@ export function PageHero({
 }: PageHeroProps) {
   return (
     <section
-      className={`bg-hero-gradient relative w-full page-hero-pad text-white ${className}`.trim()}
+      className={`bg-hero-gradient relative w-full overflow-x-clip page-hero-pad text-white ${className}`.trim()}
     >
       <div className={`site-container ${containerClassName}`.trim()}>{children}</div>
     </section>

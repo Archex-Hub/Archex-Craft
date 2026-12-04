@@ -332,7 +332,7 @@ export function ServicesHoverDeck() {
   const [mobileOpenIndex, setMobileOpenIndex] = useState<number>(0);
 
   return (
-    <section id="services" className="relative w-full bg-soft-white py-7 text-midnight-teal sm:py-8 lg:py-10">
+    <section id="services" className="relative w-full overflow-x-clip bg-soft-white py-7 text-midnight-teal sm:py-8 lg:py-10">
       {/* Subtle Coral-to-Crimson accent line at top edge */}
       <div aria-hidden="true" className="section-top-accent opacity-50" />
 

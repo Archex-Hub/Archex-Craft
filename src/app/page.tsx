@@ -32,7 +32,7 @@ export default function HomePage() {
       <AboutStudioSection />
 
       {/* 05 · FAQ (Soft White, full-width 12-col split) */}
-      <section className="relative bg-soft-white py-6 text-midnight-teal sm:py-16">
+      <section className="relative overflow-x-clip bg-soft-white py-6 text-midnight-teal sm:py-16">
         <div aria-hidden="true" className="section-top-accent" />
 
         <div className="site-container">
@@ -51,7 +51,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+            <Reveal className="min-w-0 lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
               <p className="editorial-kicker text-slate-muted">
                 Common questions
               </p>
@@ -61,7 +61,7 @@ export default function HomePage() {
               </h2>
             </Reveal>
 
-            <div className="lg:col-span-8">
+            <div className="min-w-0 lg:col-span-8">
               <FaqAccordion />
             </div>
           </div>

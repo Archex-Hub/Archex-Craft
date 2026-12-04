@@ -12,7 +12,7 @@ export function ServicesMarquee() {
   return (
     <section
       aria-labelledby="services-marquee-heading"
-      className="w-full bg-white pt-2 pb-2 text-midnight-teal sm:pt-4 sm:pb-4"
+      className="w-full overflow-hidden bg-white pt-2 pb-2 text-midnight-teal sm:pt-4 sm:pb-4"
     >
       <div className="animate-marquee-left-slow flex w-max shrink-0 items-center group-hover:[animation-play-state:paused]">
         {[0, 1].map((dupIdx) => (

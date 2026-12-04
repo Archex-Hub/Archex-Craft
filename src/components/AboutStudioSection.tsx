@@ -60,7 +60,7 @@ export function AboutStudioSection() {
   }, [activeLayer]);
 
   return (
-    <section className="relative w-full bg-ice-mist py-7 text-midnight-teal sm:py-8 lg:py-9">
+    <section className="relative w-full overflow-x-clip bg-ice-mist py-7 text-midnight-teal sm:py-8 lg:py-9">
       {/* Subtle Coral-to-Crimson accent line at top edge */}
       <div aria-hidden="true" className="section-top-accent opacity-50" />
 
@@ -83,7 +83,7 @@ export function AboutStudioSection() {
         {/* Asymmetric 12-Column Editorial + Interactive Sculpture Split */}
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           {/* Left: Interactive Editorial Workflow Pipeline */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-[24px] border border-mist-border bg-gradient-to-br from-white via-soft-white to-ice-mist/70 p-5 shadow-[0_18px_44px_rgba(20,11,28,0.05)] sm:p-8">
               {/* Subtle architectural inset frame */}
               <div
@@ -250,7 +250,7 @@ export function AboutStudioSection() {
           </div>
 
           {/* Right: Editorial Story + Synced 3 Principles */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <p className="editorial-kicker text-slate-muted">
               Our studio philosophy
             </p>

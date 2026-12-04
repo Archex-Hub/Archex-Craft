@@ -31,7 +31,7 @@ const PROMISES = [
 
 export function PromiseSection() {
   return (
-    <section className="relative w-full bg-soft-white py-6 text-midnight-teal sm:py-8 lg:py-12">
+    <section className="relative w-full overflow-x-clip bg-soft-white py-6 text-midnight-teal sm:py-8 lg:py-12">
       {/* Subtle Coral-to-Crimson accent line at top edge */}
       <div aria-hidden="true" className="section-top-accent" />
 
@@ -56,7 +56,7 @@ export function PromiseSection() {
         {/* Asymmetric 12-Column Editorial Composition */}
         <div className="grid gap-14 lg:grid-cols-12 lg:items-start lg:gap-16">
           {/* Left Column: Statement, CTAs & Faceted Signature */}
-          <Reveal className="flex h-full flex-col justify-between lg:col-span-5">
+          <Reveal className="flex h-full min-w-0 flex-col justify-between lg:col-span-5">
             <div>
               <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-muted">
                 Built around your needs
