@@ -1,0 +1,23 @@
+# Archex Craft
+
+> Independent software development studio building websites, web applications, custom software, AI & automation, mobile apps, and e-commerce with direct engineer collaboration, clear pricing, and 100% code ownership.
+
+Archex Craft is an independently operated software engineering practice managed by Kaif, based in West Bengal, India. Projects are built directly with the engineers writing the code—no account-manager layers, hidden charges, or vendor lock-in.
+
+## AI-Friendly Markdown Pages
+
+- [Home (Markdown)](https://archexweb.in/index.md): Studio promises, core capabilities, workflow, and FAQ.
+- [Services (Markdown)](https://archexweb.in/services.md): Full catalogue of 19 capabilities, 3 engagement models, and engineering standards.
+- [About (Markdown)](https://archexweb.in/about.md): Studio story, 4 guiding principles, 4-stage delivery process, and tech stack.
+- [Contact (Markdown)](https://archexweb.in/contact.md): 4-step enquiry flow and direct email (`hello@archexweb.in`).
+- [Privacy Policy (Markdown)](https://archexweb.in/privacy.md): Summary of data collection, usage, and privacy contact details.
+- [Terms of Use (Markdown)](https://archexweb.in/terms.md): Operating identity, website use, and professional service terms.
+
+## Web Pages
+
+- [Home](https://archexweb.in/)
+- [Services](https://archexweb.in/services)
+- [About](https://archexweb.in/about)
+- [Contact](https://archexweb.in/contact)
+- [Privacy Policy](https://archexweb.in/privacy)
+- [Terms of Use & Service Terms](https://archexweb.in/terms)

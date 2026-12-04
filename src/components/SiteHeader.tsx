@@ -52,7 +52,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        {/* Desktop navigation: strictly 4 links */}
+        {/* Desktop navigation */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((link) => {
             const isActive = pathname === link.href;
