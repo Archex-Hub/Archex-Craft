@@ -111,6 +111,22 @@ body {
 }
 
 @layer components {
+  .site-container {
+    @apply w-full px-3 sm:px-5 lg:px-8 xl:px-10;
+  }
+
+  .section-pad {
+    @apply py-6 sm:py-12 lg:py-16;
+  }
+
+  .section-pad-compact {
+    @apply py-6 sm:py-8 lg:py-10;
+  }
+
+  .page-hero-pad {
+    @apply pt-24 pb-10 sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16;
+  }
+
   .section-top-accent {
     @apply pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-ocean-teal via-aqua-splash to-transparent opacity-60;
   }

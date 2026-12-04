@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { PageHero, Section } from "@/components/layout/PageLayout";
 import { CONTACT_EMAIL } from "@/data/site-content";
 
 export const metadata: Metadata = {
@@ -313,9 +314,9 @@ export default function PrivacyPage() {
   return (
     <>
       {/* Hero Header */}
-      <section className="bg-hero-gradient relative w-full px-2 pt-6 pb-6 text-white sm:px-6 sm:pt-24 sm:pb-12 lg:px-12 lg:pb-16 xl:px-16">
+      <PageHero>
         <div className="max-w-4xl">
-          <h1 className="mt-4 text-[38px] font-bold leading-[1.08] tracking-[-0.025em] sm:text-[52px] lg:text-[60px]">
+          <h1 className="text-[38px] font-bold leading-[1.08] tracking-[-0.025em] sm:text-[52px] lg:text-[60px]">
             Privacy <span className="text-aqua-splash">policy</span>
           </h1>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] font-medium text-white/75">
@@ -326,13 +327,13 @@ export default function PrivacyPage() {
             <span>How Archex handles website and enquiry information</span>
           </div>
         </div>
-      </section>
+      </PageHero>
 
       {/* Main Content + Sticky Table of Contents */}
-      <section className="relative w-full bg-soft-white pt-6 pb-8 text-midnight-teal sm:pt-8 sm:pb-12 lg:pt-16 lg:pb-16 xl:pt-24 xl:pb-24">
-        <div aria-hidden="true" className="section-top-accent" />
-
-        <div className="grid w-full gap-8 px-2 sm:px-4 lg:grid-cols-12 lg:gap-16 lg:px-12 xl:px-16">
+      <Section
+        tone="soft-white"
+        containerClassName="grid gap-8 lg:grid-cols-12 lg:gap-16"
+      >
           {/* Left Sticky TOC */}
           <aside className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl border border-mist-border bg-white/85 p-5 shadow-[0_12px_32px_rgba(20,11,28,0.04)] sm:p-6">
@@ -482,7 +483,7 @@ export default function PrivacyPage() {
                             </p>
                           )}
                           {sub.bullets && (
-                            <ul className="mt-3 space-y-2.5 pl-1 text-[15.5px] leading-[1.68] text-dark-surface/85">
+                            <ul className="mt-3 space-y-2.5 text-[15.5px] leading-[1.68] text-dark-surface/85">
                               {sub.bullets.map((b) => (
                                 <li key={b} className="flex items-start gap-3">
                                   <span
@@ -505,7 +506,7 @@ export default function PrivacyPage() {
                   )}
 
                   {sec.bullets && (
-                    <ul className="mt-4 space-y-2.5 pl-1 text-[15.5px] leading-[1.68] text-dark-surface/85">
+                    <ul className="mt-4 space-y-2.5 text-[15.5px] leading-[1.68] text-dark-surface/85">
                       {sec.bullets.map((b) => (
                         <li key={b.text} className="flex items-start gap-3">
                           <span
@@ -689,8 +690,7 @@ export default function PrivacyPage() {
               </article>
             </div>
           </div>
-        </div>
-      </section>
+      </Section>
     </>
   );
 }

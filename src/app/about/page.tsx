@@ -125,8 +125,9 @@ export default function AboutPage() {
   return (
     <>
       {/* 01 · About Hero */}
-      <section className="bg-hero-gradient relative w-full px-6 pt-32 pb-20 text-white sm:px-10 sm:pt-40 sm:pb-24 lg:px-16 xl:px-20">
-        <div className="max-w-4xl">
+      <section className="bg-hero-gradient relative w-full page-hero-pad text-white">
+        <div className="site-container">
+          <div className="max-w-4xl">
           <p className="editorial-kicker text-aqua-splash">
             About Archex Craft
           </p>
@@ -171,14 +172,15 @@ export default function AboutPage() {
               </span>
             ))}
           </div>
+          </div>
         </div>
       </section>
 
       {/* 02 · Our Story */}
-      <section className="relative w-full bg-soft-white py-16 text-midnight-teal sm:py-22">
+      <section className="relative w-full bg-soft-white section-pad text-midnight-teal">
         <div aria-hidden="true" className="section-top-accent" />
 
-        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
+        <div className="site-container">
           <div className="editorial-index-bar">
             <span className="text-ocean-teal">Our story</span>
             <span className="text-slate-muted">
@@ -286,10 +288,10 @@ export default function AboutPage() {
       </section>
 
       {/* 03 · What We Believe (Numbered Editorial Rows — No Cards) */}
-      <section className="relative w-full bg-ice-mist py-16 text-midnight-teal sm:py-22">
+      <section className="relative w-full bg-ice-mist section-pad text-midnight-teal">
         <div aria-hidden="true" className="section-top-accent opacity-50" />
 
-        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
+        <div className="site-container">
           <div className="editorial-index-bar">
             <span className="text-ocean-teal">What we believe</span>
             <span className="text-slate-muted">Four guiding principles</span>
@@ -330,10 +332,10 @@ export default function AboutPage() {
       </section>
 
       {/* 04 · How We Work (Horizontal 4-Stage Timeline on Desktop, Vertical on Mobile) */}
-      <section className="relative w-full bg-soft-white py-16 text-midnight-teal sm:py-22">
+      <section className="relative w-full bg-soft-white section-pad text-midnight-teal">
         <div aria-hidden="true" className="section-top-accent" />
 
-        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
+        <div className="site-container">
           <div className="editorial-index-bar">
             <span className="text-ocean-teal">How we work</span>
             <span className="text-slate-muted">Four-stage delivery</span>
@@ -375,10 +377,10 @@ export default function AboutPage() {
       </section>
 
       {/* 05 & 07 · What We Build + Technology We Use (Compact Studio Overview) */}
-      <section className="relative w-full bg-ice-mist py-16 text-midnight-teal sm:py-22">
+      <section className="relative w-full bg-ice-mist section-pad text-midnight-teal">
         <div aria-hidden="true" className="section-top-accent opacity-50" />
 
-        <div className="grid w-full gap-14 px-6 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-16 xl:px-20">
+        <div className="site-container grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Services Summary */}
           <div className="lg:col-span-6">
             <p className="editorial-kicker text-ocean-teal">What we build</p>
@@ -449,10 +451,10 @@ export default function AboutPage() {
       </section>
 
       {/* 06 · The People Behind the Work */}
-      <section className="relative w-full bg-soft-white py-16 text-midnight-teal sm:py-20">
+      <section className="relative w-full bg-soft-white section-pad text-midnight-teal">
         <div aria-hidden="true" className="section-top-accent" />
 
-        <div className="grid w-full gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-16 xl:px-20">
+        <div className="site-container grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-5">
             <p className="editorial-kicker text-ocean-teal">
               The people behind the work
@@ -495,13 +497,13 @@ export default function AboutPage() {
       </section>
 
       {/* 09 · Final CTA */}
-      <section className="bg-hero-gradient relative overflow-hidden py-16 text-white sm:py-24">
+      <section className="bg-hero-gradient relative overflow-hidden section-pad text-white">
         <div aria-hidden="true" className="section-top-accent opacity-50" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-24 right-12 h-80 w-80 rounded-full bg-aqua-splash/15 blur-3xl"
         />
-        <div className="relative grid w-full items-center gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:px-16 xl:px-20">
+        <div className="site-container relative grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <p className="editorial-kicker text-aqua-splash">
               Have something in mind?

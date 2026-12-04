@@ -279,11 +279,11 @@ export function ServicesCatalogue() {
       {/* 03 · Service Navigation + 04 · Featured Capability */}
       <section
         id="services"
-        className="relative w-full scroll-mt-20 bg-ice-mist py-16 text-midnight-teal sm:py-22"
+        className="relative w-full scroll-mt-20 bg-ice-mist section-pad text-midnight-teal"
       >
         <div aria-hidden="true" className="section-top-accent opacity-50" />
 
-        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
+        <div className="site-container">
           <div className="editorial-index-bar">
             <span className="text-ocean-teal">Explore our capabilities</span>
             <span className="text-slate-muted">Five core disciplines</span>
@@ -406,10 +406,10 @@ export function ServicesCatalogue() {
       </section>
 
       {/* 05 · Complete Service Catalogue (Searchable & Expandable) */}
-      <section className="relative w-full bg-soft-white py-16 text-midnight-teal sm:py-22">
+      <section className="relative w-full bg-soft-white section-pad text-midnight-teal">
         <div aria-hidden="true" className="section-top-accent" />
 
-        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
+        <div className="site-container">
           <div className="editorial-index-bar">
             <span className="text-ocean-teal">Complete service catalogue</span>
             <span className="text-slate-muted">

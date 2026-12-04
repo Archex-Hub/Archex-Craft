@@ -35,7 +35,7 @@ export function PromiseSection() {
       {/* Subtle Coral-to-Crimson accent line at top edge */}
       <div aria-hidden="true" className="section-top-accent" />
 
-      <div className="w-full px-2 sm:px-4 lg:px-8 xl:px-12">
+      <div className="site-container">
         {/* Top Editorial Index Bar */}
         <div className="editorial-index-bar border-b-0">
           <span className="text-ocean-teal">Why Archex Craft</span>

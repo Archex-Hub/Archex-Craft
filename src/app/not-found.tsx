@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="bg-hero-gradient flex min-h-[75vh] items-center justify-center px-6 py-32 text-center text-white">
+    <section className="bg-hero-gradient site-container flex min-h-[75vh] items-center justify-center py-32 text-center text-white">
       <div className="max-w-lg">
         <p className="text-[15px] font-medium text-aqua-splash">404</p>
         <h1 className="mt-4 text-[40px] font-bold leading-[1.06] tracking-[-0.02em] sm:text-[54px] lg:text-[64px]">

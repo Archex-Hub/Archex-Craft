@@ -35,7 +35,7 @@ export default function HomePage() {
       <section className="relative bg-soft-white py-6 text-midnight-teal sm:py-16">
         <div aria-hidden="true" className="section-top-accent" />
 
-        <div className="w-full px-2 sm:px-6 lg:px-8 xl:px-12">
+        <div className="site-container">
           <div className="editorial-index-bar">
             <span className="text-ocean-teal">Frequently asked</span>
             <Link
@@ -75,7 +75,7 @@ export default function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-24 right-12 h-80 w-80 rounded-full bg-aqua-splash/15 blur-3xl"
         />
-        <div className="relative grid w-full items-center gap-6 px-2 sm:px-6 lg:grid-cols-12 lg:px-8 xl:px-12">
+        <div className="site-container relative grid items-center gap-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-7">
             <p className="editorial-kicker text-aqua-splash">
               Start a project

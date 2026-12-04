@@ -35,11 +35,11 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-8 lg:px-12">
+    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 lg:px-8 xl:px-10">
       <div
         className={`mx-auto flex w-full items-center justify-between transition-[max-width,padding,background-color,border-color,box-shadow] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${scrolled
           ? "glass-nav max-w-[48rem] rounded-2xl px-5 py-2.5"
-          : "max-w-[120rem] rounded-2xl border border-transparent px-2 py-3 sm:px-2 lg:px-4"
+          : "max-w-none rounded-2xl border border-transparent px-0 py-2.5"
           }`}
       >
         <Link

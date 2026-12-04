@@ -32,7 +32,7 @@ export function HeroInteractiveStage() {
   }, [interactive3D]);
 
   return (
-    <section className="bg-hero-gradient relative flex min-h-[92vh] w-full flex-col items-center justify-center overflow-hidden px-5 pt-28 pb-20 text-center text-white sm:px-8 sm:pt-36 sm:pb-24 lg:px-12">
+    <section className="bg-hero-gradient relative flex min-h-[92vh] w-full flex-col items-center justify-center overflow-hidden px-3 pt-28 pb-20 text-center text-white sm:px-5 sm:pt-36 sm:pb-24 lg:px-8 xl:px-10">
       {/* 1. Architectural Light Curtain & Material Grain */}
       <div
         aria-hidden="true"
@@ -102,7 +102,7 @@ export function HeroInteractiveStage() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-28 right-8 z-10 hidden text-right text-[10px] font-medium uppercase tracking-[0.18em] text-white/45 lg:block xl:right-12"
+        className="pointer-events-none absolute top-28 right-8 z-10 hidden text-right text-[10px] font-medium uppercase tracking-[0.18em] text-white/45 lg:block xl:right-10"
       >
         <p>Built With Intention</p>
         <p className="mt-0.5 text-white/30">Direct With Engineers</p>
@@ -110,7 +110,7 @@ export function HeroInteractiveStage() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 left-8 z-10 hidden items-center gap-3 text-[10px] font-medium uppercase tracking-[0.2em] text-white/35 lg:flex xl:left-12"
+        className="pointer-events-none absolute bottom-10 left-8 z-10 hidden items-center gap-3 text-[10px] font-medium uppercase tracking-[0.2em] text-white/35 lg:flex xl:left-10"
       >
         <span className="h-8 w-px bg-white/15" />
       </div>

@@ -336,7 +336,7 @@ export function ServicesHoverDeck() {
       {/* Subtle Coral-to-Crimson accent line at top edge */}
       <div aria-hidden="true" className="section-top-accent opacity-50" />
 
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
+      <div className="site-container">
         {/* Top Editorial Index Bar (matching Section 02 rhythm) */}
         <div className="editorial-index-bar">
           <span className="text-ocean-teal">What we build</span>

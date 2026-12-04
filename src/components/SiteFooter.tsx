@@ -8,7 +8,7 @@ export function SiteFooter() {
   return (
     <footer className="relative border-t border-dark-surface bg-midnight-teal text-white">
       <div aria-hidden="true" className="section-top-accent opacity-45" />
-      <div className="grid w-full gap-6 px-2 py-6 sm:px-6 sm:py-10 lg:grid-cols-12 lg:gap-10 lg:px-8 xl:px-12">
+      <div className="site-container grid gap-6 py-6 sm:py-10 lg:grid-cols-12 lg:gap-10">
         {/* Left Brand + Positioning + Capabilities Pill */}
         <div className="lg:col-span-5">
           <Link
@@ -160,7 +160,7 @@ export function SiteFooter() {
       <FooterCraftWordmark />
 
       <div className="border-t border-white/10">
-        <div className="flex w-full flex-col gap-2 px-6 py-5 text-xs text-slate-muted sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16 xl:px-20">
+        <div className="site-container flex flex-col gap-2 py-5 text-xs text-slate-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Archex Craft. All rights reserved.</p>
           <p>You own what we build.</p>
         </div>

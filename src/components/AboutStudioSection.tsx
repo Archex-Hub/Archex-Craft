@@ -64,7 +64,7 @@ export function AboutStudioSection() {
       {/* Subtle Coral-to-Crimson accent line at top edge */}
       <div aria-hidden="true" className="section-top-accent opacity-50" />
 
-      <div className="w-full px-2 sm:px-6 lg:px-16 xl:px-12">
+      <div className="site-container">
         {/* Top Editorial Index Bar */}
         <div className="editorial-index-bar">
           <span className="text-ocean-teal">Behind the build</span>

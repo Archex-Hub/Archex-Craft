@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { PageHero, Section } from "@/components/layout/PageLayout";
 import { CONTACT_EMAIL } from "@/data/site-content";
 
 export const metadata: Metadata = {
@@ -264,9 +265,9 @@ export default function TermsPage() {
   return (
     <>
       {/* Hero Header */}
-      <section className="bg-hero-gradient relative w-full px-2 pt-14 pb-8 text-white sm:px-4 sm:pt-16 sm:pb-10 lg:px-12 xl:px-12">
+      <PageHero>
         <div className="max-w-4xl">
-          <h1 className="mt-4 text-[38px] font-bold leading-[1.08] tracking-[-0.025em] sm:text-[52px] lg:text-[60px]">
+          <h1 className="text-[38px] font-bold leading-[1.08] tracking-[-0.025em] sm:text-[52px] lg:text-[60px]">
             Terms of use &amp;{" "}
             <span className="text-aqua-splash">service terms</span>
           </h1>
@@ -278,13 +279,13 @@ export default function TermsPage() {
             <span>Website use and professional service terms</span>
           </div>
         </div>
-      </section>
+      </PageHero>
 
       {/* Main Content + Sticky Table of Contents */}
-      <section className="relative w-full bg-soft-white py-8 text-midnight-teal sm:py-14">
-        <div aria-hidden="true" className="section-top-accent" />
-
-        <div className="grid w-full gap-8 px-2 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-12 xl:px-12">
+      <Section
+        tone="soft-white"
+        containerClassName="grid gap-8 lg:grid-cols-12 lg:gap-16"
+      >
           {/* Left Sticky TOC */}
           <aside className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-2xl border border-mist-border bg-white/85 p-5 shadow-[0_12px_32px_rgba(20,11,28,0.04)] sm:p-6">
@@ -371,7 +372,7 @@ export default function TermsPage() {
                   )}
 
                   {sec.bullets && (
-                    <ul className="mt-4 space-y-2.5 pl-1 text-[15.5px] leading-[1.68] text-dark-surface/85">
+                    <ul className="mt-4 space-y-2.5 text-[15.5px] leading-[1.68] text-dark-surface/85">
                       {sec.bullets.map((b) => (
                         <li key={b} className="flex items-start gap-3">
                           <span
@@ -423,8 +424,7 @@ export default function TermsPage() {
               </article>
             </div>
           </div>
-        </div>
-      </section>
+      </Section>
     </>
   );
 }

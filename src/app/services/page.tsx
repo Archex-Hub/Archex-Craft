@@ -150,8 +150,9 @@ export default function ServicesPage() {
   return (
     <>
       {/* 01 · Services Hero */}
-      <section className="bg-hero-gradient relative w-full px-6 pt-32 pb-20 text-white sm:px-10 sm:pt-40 sm:pb-24 lg:px-16 xl:px-20">
-        <div className="max-w-4xl">
+      <section className="bg-hero-gradient relative w-full page-hero-pad text-white">
+        <div className="site-container">
+          <div className="max-w-4xl">
           <p className="editorial-kicker text-aqua-splash">
             Engineering &amp; Digital Products
           </p>
@@ -184,13 +185,14 @@ export default function ServicesPage() {
               />
             </a>
           </div>
+          </div>
         </div>
       </section>
 
       {/* 02 · Trust Strip */}
-      <section className="relative w-full bg-soft-white py-12 text-midnight-teal sm:py-16">
+      <section className="relative w-full bg-soft-white section-pad-compact text-midnight-teal">
         <div aria-hidden="true" className="section-top-accent" />
-        <div className="grid w-full gap-8 px-6 sm:grid-cols-2 sm:px-10 lg:grid-cols-4 lg:gap-10 lg:px-16 xl:px-20">
+        <div className="site-container grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
           {TRUST_STRIP.map((item) => (
             <div
               key={item.label}
@@ -214,10 +216,10 @@ export default function ServicesPage() {
       <ServicesCatalogue />
 
       {/* 06 · Engagement Models (Three Large Numbered Horizontal Sections) */}
-      <section className="relative w-full bg-ice-mist py-16 text-midnight-teal sm:py-22">
+      <section className="relative w-full bg-ice-mist section-pad text-midnight-teal">
         <div aria-hidden="true" className="section-top-accent opacity-50" />
 
-        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
+        <div className="site-container">
           <div className="editorial-index-bar">
             <span className="text-ocean-teal">How we partner</span>
             <span className="text-slate-muted">Three engagement models</span>
@@ -308,10 +310,10 @@ export default function ServicesPage() {
       </section>
 
       {/* 07 · Engineering Standards (Dark Editorial Rows) */}
-      <section className="relative w-full bg-midnight-teal py-16 text-white sm:py-22">
+      <section className="relative w-full bg-midnight-teal section-pad text-white">
         <div aria-hidden="true" className="section-top-accent opacity-50" />
 
-        <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20">
+        <div className="site-container">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-5 text-[12px] font-semibold uppercase tracking-[0.16em]">
             <span className="text-aqua-splash">The way we engineer</span>
             <span className="text-white/55">Engineering standards</span>
@@ -352,10 +354,10 @@ export default function ServicesPage() {
       </section>
 
       {/* 08 · Services FAQ */}
-      <section className="relative w-full bg-soft-white py-16 text-midnight-teal sm:py-22">
+      <section className="relative w-full bg-soft-white section-pad text-midnight-teal">
         <div aria-hidden="true" className="section-top-accent" />
 
-        <div className="grid w-full gap-10 px-6 sm:px-10 lg:grid-cols-12 lg:gap-16 lg:px-16 xl:px-20">
+        <div className="site-container grid gap-10 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
             <p className="editorial-kicker text-ocean-teal">FAQ</p>
             <h2 className="editorial-heading mt-3 text-midnight-teal">
@@ -375,13 +377,13 @@ export default function ServicesPage() {
       </section>
 
       {/* 9 · Final CTA */}
-      <section className="bg-hero-gradient relative overflow-hidden py-16 text-white sm:py-24">
+      <section className="bg-hero-gradient relative overflow-hidden section-pad text-white">
         <div aria-hidden="true" className="section-top-accent opacity-50" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-24 right-12 h-80 w-80 rounded-full bg-aqua-splash/15 blur-3xl"
         />
-        <div className="relative flex w-full flex-col items-start justify-between gap-8 px-6 sm:px-10 lg:flex-row lg:items-center lg:px-16 xl:px-20">
+        <div className="site-container relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <p className="editorial-kicker text-aqua-splash">
               Have something to build?
