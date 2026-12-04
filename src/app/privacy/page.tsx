@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero, Section } from "@/components/layout/PageLayout";
-import { CONTACT_EMAIL } from "@/data/site-content";
+import {
+  CONTACT_EMAIL,
+  WHATSAPP_NUMBER,
+  WHATSAPP_URL,
+} from "@/data/site-content";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -39,17 +43,15 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
       {
         subtitle: "2.1 Information you provide",
         intro:
-          "When you contact us or submit a project enquiry, we may collect:",
+        "When you submit our 4-step project enquiry form or contact us directly by email or WhatsApp, we may collect:",
         bullets: [
+          "Project type: The service category you select (such as Website Development, Web Application, Custom Software, AI & Automation, Mobile App, E-commerce, or Not sure yet).",
           "Identity information: Your name.",
-          "Contact information: Your work email address and other contact details you choose to provide.",
-          "Business information: Your company or organization name.",
-          "Project information: The service type and description, requirements or context you provide.",
-          "Project preferences: Optional budget, preferred start date or preferred contact method.",
-          "Consent information: Your confirmation that you have read and agreed to the applicable enquiry and privacy notice.",
+          "Contact information: Your email address (or phone number/profile details if you message us via WhatsApp).",
+          "Project summary: Any brief description, goal, or timeline you choose to share (up to 500 characters in the web enquiry form, or additional context shared over email or WhatsApp).",
         ],
         outro:
-          "Please do not submit passwords, authentication credentials, payment card information, confidential production data or other sensitive information through general enquiry forms.",
+        "Please do not submit passwords, authentication credentials, payment card information, confidential production data or other sensitive information through general enquiry forms or messaging channels.",
       },
       {
         subtitle: "2.2 Technical information",
@@ -114,24 +116,20 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     tocLabel: "Storage and processing",
     title: "4. How enquiry information is stored and processed",
     paragraphs: [
-      "Archex uses third-party technology providers to support the operation of its website and enquiry process. Depending on the website configuration and services enabled, these may include:",
+      "Archex uses third-party technology providers to support the operation of its website and enquiry channels. Depending on how you choose to reach us, these include:",
     ],
     bullets: [
       {
-        label: "Supabase:",
-        text: "May store and manage enquiry information submitted through website forms.",
+        label: "Formspree:",
+        text: "Processes and routes submissions from our website project enquiry form (Archex Craft — Project Enquiry) to our inbox.",
       },
       {
-        label: "Resend:",
-        text: "May deliver transactional notification emails associated with submitted enquiries.",
+        label: "Email & WhatsApp:",
+        text: "Direct communications sent to hello@archexweb.in or via WhatsApp (+91 79084 20848) are handled through our email service and WhatsApp (Meta Platforms), respectively.",
       },
       {
-        label: "Vercel:",
-        text: "Provides hosting and delivery infrastructure that may process technical request information.",
-      },
-      {
-        label: "Cloudflare Turnstile:",
-        text: "May help identify and prevent automated or abusive form submissions where configured.",
+        label: "Hosting & Edge Infrastructure:",
+        text: "Website hosting and delivery providers (such as Vercel and Cloudflare) may process limited technical request and security logs.",
       },
     ],
     afterBullets: [
@@ -151,7 +149,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     bullets: [
       {
         label: "Service providers:",
-        text: "With verified infrastructure providers supporting database storage (Supabase), email transmission (Resend), edge hosting (Vercel), and spam mitigation (Cloudflare Turnstile).",
+        text: "With verified infrastructure providers supporting form routing (Formspree), email communication, and website hosting and delivery.",
       },
       {
         label: "Legal and regulatory requirements:",
@@ -334,362 +332,346 @@ export default function PrivacyPage() {
         tone="soft-white"
         containerClassName="grid gap-8 lg:grid-cols-12 lg:gap-16"
       >
-          {/* Left Sticky TOC */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-            <div className="rounded-2xl border border-mist-border bg-white/85 p-5 shadow-[0_12px_32px_rgba(20,11,28,0.04)] sm:p-6">
-              <p className="editorial-overline text-ocean-teal">On this page</p>
-              <nav aria-label="Privacy policy sections" className="mt-4">
-                <ol className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-1">
-                  {TOC_ITEMS.map((item) => (
-                    <li key={item.id}>
-                      <a
-                        href={`#${item.id}`}
-                        className="group flex items-baseline gap-2.5 rounded-lg px-2 py-1 text-[13px] text-dark-surface/80 transition-colors hover:bg-ice-mist/70 hover:text-ocean-teal"
-                      >
-                        <span className="w-5 shrink-0 text-[11px] font-semibold tracking-[0.08em] text-slate-muted group-hover:text-aqua-splash">
-                          {item.number}
-                        </span>
-                        <span>{item.label}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            </div>
-          </aside>
-
-          {/* Right Legal Body */}
-          <div className="lg:col-span-8">
-            <div className="space-y-5 text-[16px] leading-[1.72] text-dark-surface/85">
-              <p>
-                At Archex, we respect the privacy of people who visit our website
-                and contact us about our services.
-              </p>
-              <p>
-                This Privacy Policy explains what information we collect, why we
-                collect it, how we use and protect it, and the choices available to
-                you when you visit{" "}
-                <span className="font-medium text-midnight-teal">
-                  https://craft.archexweb.in
-                </span>{" "}
-                or submit an enquiry.
-              </p>
-            </div>
-
-            <div className="mt-12 space-y-10">
-              {/* 01. Who we are */}
-              <article
-                id="who-we-are"
-                className="scroll-mt-28 border-t border-mist-border pt-8"
-              >
-                <p className="editorial-overline text-ocean-teal">01</p>
-                <h2 className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-midnight-teal sm:text-[25px]">
-                  1. Who we are &amp; operating identity
-                </h2>
-                <div className="mt-4 space-y-3.5 text-[15.5px] leading-[1.72] text-dark-surface/85">
-                  <p>
-                    This website is operated under the name Archex Craft, the
-                    software engineering and digital product development practice
-                    of the Archex ecosystem.
-                  </p>
-                  <p>
-                    Archex is an independently operated brand managed by Kaif, an
-                    individual based in West Bengal, India. Archex is not a
-                    separately incorporated company or limited liability
-                    partnership. References to &ldquo;Archex Craft&rdquo;,
-                    &ldquo;Archex&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; and
-                    &ldquo;our&rdquo; refer to the individual operating the brand,
-                    unless the context indicates otherwise.
-                  </p>
-                  <p>
-                    Archex Craft provides digital product engineering, custom
-                    software development, AI integration, web and mobile
-                    development, business-system integration, application
-                    modernization and related technology services. In addition,
-                    Archex Craft serves as the centralised contact and enquiry
-                    intake destination for the entire Archex brand ecosystem,
-                    including the parent brand (
+        {/* Left Sticky TOC */}
+        <aside className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
+          <div className="rounded-2xl border border-mist-border bg-white/85 p-5 shadow-[0_12px_32px_rgba(20,11,28,0.04)] sm:p-6">
+            <p className="editorial-overline text-ocean-teal">On this page</p>
+            <nav aria-label="Privacy policy sections" className="mt-4">
+              <ol className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-1">
+                {TOC_ITEMS.map((item) => (
+                  <li key={item.id}>
                     <a
-                      href="https://www.archexweb.in/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
+                      href={`#${item.id}`}
+                      className="group flex items-baseline gap-2.5 rounded-lg px-2 py-1 text-[13px] text-dark-surface/80 transition-colors hover:bg-ice-mist/70 hover:text-ocean-teal"
                     >
-                      archexweb.in
+                      <span className="w-5 shrink-0 text-[11px] font-semibold tracking-[0.08em] text-slate-muted group-hover:text-aqua-splash">
+                        {item.number}
+                      </span>
+                      <span>{item.label}</span>
                     </a>
-                    ), Archex Studio (
-                    <a
-                      href="https://studio.archexweb.in/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
-                    >
-                      studio.archexweb.in
-                    </a>
-                    ), and Archex GTM (
-                    <a
-                      href="https://gtm.archexweb.in/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
-                    >
-                      gtm.archexweb.in
-                    </a>
-                    ).
-                  </p>
-                  <p>
-                    <span className="font-semibold text-midnight-teal">
-                      Website:
-                    </span>{" "}
-                    https://craft.archexweb.in
-                  </p>
-                  <p>
-                    The individual operator identified above is responsible for the
-                    personal information described in this Policy, subject to
-                    applicable law.
-                  </p>
-                </div>
-              </article>
-
-              {/* Sections 02 - 12 */}
-              {PRIVACY_SECTIONS.map((sec) => (
-                <article
-                  key={sec.id}
-                  id={sec.id}
-                  className="scroll-mt-28 border-t border-mist-border pt-8"
-                >
-                  <h2 className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-midnight-teal sm:text-[25px]">
-                    {sec.title}
-                  </h2>
-
-                  {sec.paragraphs && (
-                    <div className="mt-4 space-y-3.5 text-[15.5px] leading-[1.72] text-dark-surface/85">
-                      {sec.paragraphs.map((p) => (
-                        <p key={p}>{p}</p>
-                      ))}
-                    </div>
-                  )}
-
-                  {sec.subsections && (
-                    <div className="mt-6 space-y-6">
-                      {sec.subsections.map((sub) => (
-                        <div key={sub.subtitle}>
-                          <h3 className="text-[17px] font-semibold text-midnight-teal">
-                            {sub.subtitle}
-                          </h3>
-                          {sub.intro && (
-                            <p className="mt-2 text-[15.5px] leading-[1.72] text-dark-surface/85">
-                              {sub.intro}
-                            </p>
-                          )}
-                          {sub.bullets && (
-                            <ul className="mt-3 space-y-2.5 text-[15.5px] leading-[1.68] text-dark-surface/85">
-                              {sub.bullets.map((b) => (
-                                <li key={b} className="flex items-start gap-3">
-                                  <span
-                                    aria-hidden="true"
-                                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
-                                  />
-                                  <span>{b}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-                          {sub.outro && (
-                            <p className="mt-3 text-[15.5px] leading-[1.72] text-dark-surface/85">
-                              {sub.outro}
-                            </p>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {sec.bullets && (
-                    <ul className="mt-4 space-y-2.5 text-[15.5px] leading-[1.68] text-dark-surface/85">
-                      {sec.bullets.map((b) => (
-                        <li key={b.text} className="flex items-start gap-3">
-                          <span
-                            aria-hidden="true"
-                            className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
-                          />
-                          <span>
-                            {b.label && (
-                              <strong className="font-semibold text-midnight-teal">
-                                {b.label}{" "}
-                              </strong>
-                            )}
-                            {b.text}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {sec.afterBullets && (
-                    <div className="mt-4 space-y-3.5 text-[15.5px] leading-[1.72] text-dark-surface/85">
-                      {sec.afterBullets.map((p) => (
-                        <p key={p}>{p}</p>
-                      ))}
-                    </div>
-                  )}
-                </article>
-              ))}
-
-              {/* 13. Contact, privacy requests & grievance handling */}
-              <article
-                id="contact"
-                className="scroll-mt-28 border-t border-mist-border pt-8"
-              >
-                <h2 className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-midnight-teal sm:text-[25px]">
-                  13. Contact, privacy requests &amp; grievance handling
-                </h2>
-                <p className="mt-4 text-[15.5px] leading-[1.72] text-dark-surface/85">
-                  If you have questions about this Privacy Policy, wish to
-                  understand how your information is handled, or want to submit an
-                  applicable privacy or grievance request, contact us:
-                </p>
-
-                <ul className="mt-4 space-y-2.5 pl-1 text-[15.5px] leading-[1.68] text-dark-surface/85">
-                  <li className="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
-                    />
-                    <span>
-                      <strong className="font-semibold text-midnight-teal">
-                        Operating Individual:
-                      </strong>{" "}
-                      Kaif (Sole Founder &amp; Operator, Archex)
-                    </span>
                   </li>
-                  <li className="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
-                    />
-                    <span>
-                      <strong className="font-semibold text-midnight-teal">
-                        Location:
-                      </strong>{" "}
-                      West Bengal, India
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
-                    />
-                    <span>
-                      <strong className="font-semibold text-midnight-teal">
-                        Privacy &amp; Data Protection Inquiries:
-                      </strong>{" "}
-                      <a
-                        href="mailto:privacy@archexweb.in"
-                        className="font-semibold text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
-                      >
-                        privacy@archexweb.in
-                      </a>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
-                    />
-                    <span>
-                      <strong className="font-semibold text-midnight-teal">
-                        Grievance Redressal:
-                      </strong>{" "}
-                      <a
-                        href="mailto:grievance@archexweb.in"
-                        className="font-semibold text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
-                      >
-                        grievance@archexweb.in
-                      </a>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
-                    />
-                    <span>
-                      <strong className="font-semibold text-midnight-teal">
-                        General Communications:
-                      </strong>{" "}
-                      <a
-                        href={`mailto:${CONTACT_EMAIL}`}
-                        className="font-semibold text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
-                      >
-                        {CONTACT_EMAIL}
-                      </a>
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
-                    />
-                    <span>
-                      <strong className="font-semibold text-midnight-teal">
-                        Central Web Intake:
-                      </strong>{" "}
-                      <Link
-                        href="/contact"
-                        className="inline-flex items-center gap-1 font-semibold text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
-                      >
-                        <span>craft.archexweb.in/contact</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </Link>{" "}
-                      (select &ldquo;Data Protection / Privacy Request&rdquo;)
-                    </span>
-                  </li>
-                </ul>
-
-                <p className="mt-4 text-[15.5px] leading-[1.72] text-dark-surface/85">
-                  Requests are reviewed and resolved directly by Kaif as the
-                  individual responsible for privacy matters across the Archex
-                  ecosystem. We do not operate a corporate Data Protection Officer.
-                  Please provide sufficient details to identify your prior
-                  submission, and do not include passwords or sensitive credentials
-                  in your message.
-                </p>
-              </article>
-
-              {/* 14. Changes to this Privacy Policy */}
-              <article
-                id="changes"
-                className="scroll-mt-28 border-t border-mist-border pt-8"
-              >
-                <h2 className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-midnight-teal sm:text-[25px]">
-                  14. Changes to this Privacy Policy
-                </h2>
-                <div className="mt-4 space-y-3.5 text-[15.5px] leading-[1.72] text-dark-surface/85">
-                  <p>
-                    We may update this Privacy Policy when our website, services,
-                    technology providers or data-handling practices change, or when
-                    required by applicable law. The latest version will be published
-                    on this page with its revised &ldquo;Last updated&rdquo; date.
-                  </p>
-                  <p>
-                    We encourage visitors to review this page periodically to
-                    understand how their information is handled.
-                  </p>
-                  <p className="rounded-xl border border-mist-border bg-white/80 p-4 text-[14.5px] text-dark-surface/85">
-                    <strong className="font-semibold text-midnight-teal">
-                      About this policy:
-                    </strong>{" "}
-                    This policy describes how Archex currently intends to handle
-                    information submitted through this website and the technology
-                    providers used to operate it. If you have a question about how
-                    your information is handled or would like to make a privacy
-                    request, please contact us using the details above.
-                  </p>
-                </div>
-              </article>
-            </div>
+                ))}
+              </ol>
+            </nav>
           </div>
+        </aside>
+
+        {/* Right Legal Body */}
+        <div className="lg:col-span-8">
+          <div className="space-y-5 text-[16px] leading-[1.72] text-dark-surface/85">
+            <p>
+              At Archex, we respect the privacy of people who visit our website
+              and contact us about our services.
+            </p>
+            <p>
+              This Privacy Policy explains what information we collect, why we
+              collect it, how we use and protect it, and the choices available to
+              you when you visit{" "}
+              <span className="font-medium text-midnight-teal">
+                https://craft.archexweb.in
+              </span>{" "}
+              or submit an enquiry.
+            </p>
+          </div>
+
+          <div className="mt-12 space-y-10">
+            {/* 01. Who we are */}
+            <article
+              id="who-we-are"
+              className="scroll-mt-28 border-t border-mist-border pt-8"
+            >
+              <p className="editorial-overline text-ocean-teal">01</p>
+              <h2 className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-midnight-teal sm:text-[25px]">
+                1. Who we are &amp; operating identity
+              </h2>
+              <div className="mt-4 space-y-3.5 text-[15.5px] leading-[1.72] text-dark-surface/85">
+                <p>
+                  This website is operated under the name Archex Craft, the
+                  software engineering and digital product development practice
+                  of the Archex ecosystem.
+                </p>
+                <p>
+                  Archex is an independently operated brand managed by Kaif, an
+                  individual based in West Bengal, India. Archex is not a
+                  separately incorporated company or limited liability
+                  partnership. References to &ldquo;Archex Craft&rdquo;,
+                  &ldquo;Archex&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo; and
+                  &ldquo;our&rdquo; refer to the individual operating the brand,
+                  unless the context indicates otherwise.
+                </p>
+                <p>
+                  Archex Craft provides digital product engineering, custom
+                  software development, AI integration, web and mobile
+                  development, business-system integration, application
+                  modernization and related technology services. In addition,
+                  Archex Craft serves as the centralised contact and enquiry
+                  intake destination for the entire Archex brand ecosystem,
+                  including the parent brand (
+                  <a
+                    href="https://www.archexweb.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
+                  >
+                    archexweb.in
+                  </a>
+                  ), Archex Studio (
+                  <a
+                    href="https://studio.archexweb.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
+                  >
+                    studio.archexweb.in
+                  </a>
+                  ), and Archex GTM (
+                  <a
+                    href="https://gtm.archexweb.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
+                  >
+                    gtm.archexweb.in
+                  </a>
+                  ).
+                </p>
+                <p>
+                  <span className="font-semibold text-midnight-teal">
+                    Website:
+                  </span>{" "}
+                  https://craft.archexweb.in
+                </p>
+                <p>
+                  The individual operator identified above is responsible for the
+                  personal information described in this Policy, subject to
+                  applicable law.
+                </p>
+              </div>
+            </article>
+
+            {/* Sections 02 - 12 */}
+            {PRIVACY_SECTIONS.map((sec) => (
+              <article
+                key={sec.id}
+                id={sec.id}
+                className="scroll-mt-28 border-t border-mist-border pt-8"
+              >
+                <h2 className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-midnight-teal sm:text-[25px]">
+                  {sec.title}
+                </h2>
+
+                {sec.paragraphs && (
+                  <div className="mt-4 space-y-3.5 text-[15.5px] leading-[1.72] text-dark-surface/85">
+                    {sec.paragraphs.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                )}
+
+                {sec.subsections && (
+                  <div className="mt-6 space-y-6">
+                    {sec.subsections.map((sub) => (
+                      <div key={sub.subtitle}>
+                        <h3 className="text-[17px] font-semibold text-midnight-teal">
+                          {sub.subtitle}
+                        </h3>
+                        {sub.intro && (
+                          <p className="mt-2 text-[15.5px] leading-[1.72] text-dark-surface/85">
+                            {sub.intro}
+                          </p>
+                        )}
+                        {sub.bullets && (
+                          <ul className="mt-3 space-y-2.5 text-[15.5px] leading-[1.68] text-dark-surface/85">
+                            {sub.bullets.map((b) => (
+                              <li key={b} className="flex items-start gap-3">
+                                <span
+                                  aria-hidden="true"
+                                  className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
+                                />
+                                <span>{b}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {sub.outro && (
+                          <p className="mt-3 text-[15.5px] leading-[1.72] text-dark-surface/85">
+                            {sub.outro}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {sec.bullets && (
+                  <ul className="mt-4 space-y-2.5 text-[15.5px] leading-[1.68] text-dark-surface/85">
+                    {sec.bullets.map((b) => (
+                      <li key={b.text} className="flex items-start gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
+                        />
+                        <span>
+                          {b.label && (
+                            <strong className="font-semibold text-midnight-teal">
+                              {b.label}{" "}
+                            </strong>
+                          )}
+                          {b.text}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {sec.afterBullets && (
+                  <div className="mt-4 space-y-3.5 text-[15.5px] leading-[1.72] text-dark-surface/85">
+                    {sec.afterBullets.map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                )}
+              </article>
+            ))}
+
+            {/* 13. Contact, privacy requests & grievance handling */}
+            <article
+              id="contact"
+              className="scroll-mt-28 border-t border-mist-border pt-8"
+            >
+              <h2 className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-midnight-teal sm:text-[25px]">
+                13. Contact, privacy requests &amp; grievance handling
+              </h2>
+              <p className="mt-4 text-[15.5px] leading-[1.72] text-dark-surface/85">
+                If you have questions about this Privacy Policy, wish to
+                understand how your information is handled, or want to submit an
+                applicable privacy or grievance request, contact us:
+              </p>
+
+              <ul className="mt-4 space-y-2.5 pl-1 text-[15.5px] leading-[1.68] text-dark-surface/85">
+                <li className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
+                  />
+                  <span>
+                    <strong className="font-semibold text-midnight-teal">
+                      Operating Individual:
+                    </strong>{" "}
+                    Kaif (Sole Founder &amp; Operator, Archex)
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
+                  />
+                  <span>
+                    <strong className="font-semibold text-midnight-teal">
+                      Location:
+                    </strong>{" "}
+                    West Bengal, India
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
+                  />
+                  <span>
+                    <strong className="font-semibold text-midnight-teal">
+                      Email (Enquiries, Privacy &amp; Grievances):
+                    </strong>{" "}
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="font-semibold text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
+                  />
+                  <span>
+                    <strong className="font-semibold text-midnight-teal">
+                      WhatsApp (Founder Direct):
+                    </strong>{" "}
+                    <a
+                      href={WHATSAPP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
+                    >
+                      {WHATSAPP_NUMBER}
+                    </a>
+                  </span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua-splash"
+                  />
+                  <span>
+                    <strong className="font-semibold text-midnight-teal">
+                      Central Web Intake:
+                    </strong>{" "}
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-1 font-semibold text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
+                    >
+                      <span>craft.archexweb.in/contact</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>{" "}
+                  </span>
+                </li>
+              </ul>
+
+              <p className="mt-4 text-[15.5px] leading-[1.72] text-dark-surface/85">
+                Requests are reviewed and resolved directly by Kaif as the
+                individual responsible for privacy matters across the Archex
+                ecosystem. We do not operate a corporate Data Protection Officer.
+                Please provide sufficient details to identify your prior
+                submission, and do not include passwords or sensitive credentials
+                in your message.
+              </p>
+            </article>
+
+            {/* 14. Changes to this Privacy Policy */}
+            <article
+              id="changes"
+              className="scroll-mt-28 border-t border-mist-border pt-8"
+            >
+              <h2 className="mt-2 text-[22px] font-bold tracking-[-0.015em] text-midnight-teal sm:text-[25px]">
+                14. Changes to this Privacy Policy
+              </h2>
+              <div className="mt-4 space-y-3.5 text-[15.5px] leading-[1.72] text-dark-surface/85">
+                <p>
+                  We may update this Privacy Policy when our website, services,
+                  technology providers or data-handling practices change, or when
+                  required by applicable law. The latest version will be published
+                  on this page with its revised &ldquo;Last updated&rdquo; date.
+                </p>
+                <p>
+                  We encourage visitors to review this page periodically to
+                  understand how their information is handled.
+                </p>
+                <p className="rounded-xl border border-mist-border bg-white/80 p-4 text-[14.5px] text-dark-surface/85">
+                  <strong className="font-semibold text-midnight-teal">
+                    About this policy:
+                  </strong>{" "}
+                  This policy describes how Archex currently intends to handle
+                  information submitted through this website and the technology
+                  providers used to operate it. If you have a question about how
+                  your information is handled or would like to make a privacy
+                  request, please contact us using the details above.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
       </Section>
     </>
   );

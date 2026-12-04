@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
+import { WHATSAPP_NUMBER, WHATSAPP_URL } from "@/data/site-content";
 
 export const metadata: Metadata = {
   title: "About",
@@ -491,6 +492,21 @@ export default function AboutPage() {
                 handover, projects are built with direct accountability rather
                 than passed down a chain of intermediaries.
               </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-mist-border pt-5">
+                <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-muted">
+                  Founder Contact:
+                </span>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-mist-border bg-soft-white px-4 py-1.5 text-[14px] font-semibold text-midnight-teal transition-colors hover:border-[#25D366] hover:bg-[#25D366]/10 hover:text-ocean-teal"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#128C7E]" aria-hidden="true" />
+                  <span>WhatsApp: {WHATSAPP_NUMBER}</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

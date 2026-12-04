@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Mail } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import { EnquiryForm, EnquiryFormFromQuery } from "@/components/EnquiryForm";
-import { CONTACT_EMAIL } from "@/data/site-content";
+import {
+  CONTACT_EMAIL,
+  WHATSAPP_NUMBER,
+  WHATSAPP_URL,
+} from "@/data/site-content";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -33,18 +37,34 @@ export default function ContactPage() {
             we&apos;ll reply with clear next steps within one business day.
           </p>
 
-          {/* Desktop email block (shown below form on mobile to keep form first) */}
-          <div className="hidden border-t border-white/12 pt-5 lg:block">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/60">
-              Prefer email directly?
-            </p>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-2 inline-flex items-center gap-2 text-[17px] font-medium text-aqua-splash transition-colors hover:text-white"
-            >
-              <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{CONTACT_EMAIL}</span>
-            </a>
+          {/* Desktop email & WhatsApp block (shown below form on mobile to keep form first) */}
+          <div className="hidden space-y-4 border-t border-white/12 pt-5 lg:block">
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/60">
+                Prefer email directly?
+              </p>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="mt-1.5 inline-flex items-center gap-2 text-[17px] font-medium text-aqua-splash transition-colors hover:text-white"
+              >
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{CONTACT_EMAIL}</span>
+              </a>
+            </div>
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white/60">
+                Or message on WhatsApp
+              </p>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1.5 inline-flex items-center gap-2 text-[17px] font-medium text-[#25D366] transition-colors hover:text-white"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{WHATSAPP_NUMBER}</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -54,15 +74,24 @@ export default function ContactPage() {
             <EnquiryFormFromQuery />
           </Suspense>
 
-          {/* Compact mobile-only direct email link below the form */}
-          <div className="mt-4 flex items-center justify-center gap-2 text-[13px] text-white/70 lg:hidden">
-            <span>Or email</span>
+          {/* Compact mobile-only direct email & WhatsApp links below the form */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] text-white/70 lg:hidden">
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="inline-flex items-center gap-1.5 font-medium text-aqua-splash underline underline-offset-4 hover:text-white"
             >
               <Mail className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{CONTACT_EMAIL}</span>
+            </a>
+            <span aria-hidden="true" className="text-white/30">·</span>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-[#25D366] underline underline-offset-4 hover:text-white"
+            >
+              <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>WhatsApp {WHATSAPP_NUMBER}</span>
             </a>
           </div>
         </div>

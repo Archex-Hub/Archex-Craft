@@ -264,3 +264,46 @@ html[data-tab-hidden="true"] *::after {
   transform-origin: left center;
   animation: preloader-bar 1.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
+
+@keyframes whatsapp-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 10px 26px rgba(10, 4, 15, 0.45),
+      0 0 18px rgba(37, 211, 102, 0.32);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow:
+      0 14px 34px rgba(10, 4, 15, 0.55),
+      0 0 32px rgba(37, 211, 102, 0.62);
+  }
+}
+
+@keyframes whatsapp-halo {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+.animate-whatsapp-breathe {
+  animation: whatsapp-breathe 3.6s ease-in-out infinite;
+}
+
+.animate-whatsapp-halo {
+  animation: whatsapp-halo 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-whatsapp-breathe,
+  .animate-whatsapp-halo {
+    animation: none;
+  }
+}

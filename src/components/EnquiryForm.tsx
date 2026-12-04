@@ -6,6 +6,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import { CONTACT_EMAIL, ENQUIRY_NEEDS } from "@/data/site-content";
 
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/moedkeal";
+const FORM_NAME = "Archex Craft — Project Enquiry";
 const TOTAL_STEPS = 4;
 const MAX_DETAILS_CHARS = 500;
 
@@ -26,6 +28,7 @@ export function EnquiryForm({ defaultNeed = "" }: { defaultNeed?: string }) {
     details: "",
   });
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   function validateStep(targetStep: number): string | null {
@@ -66,7 +69,7 @@ export function EnquiryForm({ defaultNeed = "" }: { defaultNeed?: string }) {
     setStep((prev) => Math.max(prev - 1, 0));
   }
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (step < TOTAL_STEPS - 1) {
       handleNext();
@@ -77,18 +80,45 @@ export function EnquiryForm({ defaultNeed = "" }: { defaultNeed?: string }) {
       setError(err);
       return;
     }
-    setError(null);
-    setSubmitted(true);
-  }
 
-  const mailtoSubject = encodeURIComponent(
-    `Project Enquiry: ${form.need || "General"} — ${form.name}`
-  );
-  const mailtoBody = encodeURIComponent(
-    `Name: ${form.name}\nEmail: ${form.email}\nNeed: ${form.need}\n\nDetails:\n${
-      form.details.trim() || "(Not provided)"
-    }`
-  );
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          formName: FORM_NAME,
+          _subject: `${FORM_NAME}: ${form.need} — ${form.name}`,
+          need: form.need,
+          name: form.name.trim(),
+          email: form.email.trim(),
+          details: form.details.trim() || "(Not provided)",
+        }),
+      });
+
+      if (!response.ok) {
+        const data = (await response.json().catch(() => null)) as
+          | { errors?: { message?: string }[] }
+          | null;
+        const message =
+          data?.errors?.map((item) => item.message).filter(Boolean).join(", ") ||
+          "Could not send enquiry. Please try again or email us directly.";
+        setError(message);
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError("Network error while sending. Please try again or email us directly.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   if (submitted) {
     return (
@@ -106,8 +136,10 @@ export function EnquiryForm({ defaultNeed = "" }: { defaultNeed?: string }) {
               Thanks, {form.name}.
             </h2>
             <p className="text-[15.5px] leading-relaxed text-dark-surface/85">
-              Your enquiry for <span className="font-semibold">{form.need}</span> is ready.
-              Click below to send it directly via your email app or write to{" "}
+              We&apos;ve received your enquiry for{" "}
+              <span className="font-semibold">{form.need}</span> and will reply
+              within one business day. If you&apos;d like to add anything else,
+              you can also email{" "}
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="font-semibold text-ocean-teal underline underline-offset-4"
@@ -117,22 +149,16 @@ export function EnquiryForm({ defaultNeed = "" }: { defaultNeed?: string }) {
               .
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href={`mailto:${CONTACT_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`}
-                className="btn-primary group"
-              >
-                <span>Send via Email App</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-              </a>
               <button
                 type="button"
                 onClick={() => {
                   setSubmitted(false);
                   setStep(0);
+                  setForm({ need: defaultNeed, name: "", email: "", details: "" });
                 }}
-                className="cursor-pointer text-sm font-medium text-ocean-teal underline underline-offset-4 hover:text-midnight-teal"
+                className="cursor-pointer text-sm font-semibold text-ocean-teal underline underline-offset-4 hover:text-midnight-teal"
               >
-                Edit answers
+                Send another enquiry
               </button>
             </div>
           </div>
@@ -353,8 +379,12 @@ export function EnquiryForm({ defaultNeed = "" }: { defaultNeed?: string }) {
             />
           </button>
         ) : (
-          <button type="submit" className="btn-primary group ml-auto cursor-pointer justify-center">
-            <span>Send Enquiry</span>
+          <button
+            type="submit"
+            disabled={submitting}
+            className="btn-primary group ml-auto cursor-pointer justify-center disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <span>{submitting ? "Sending..." : "Send Enquiry"}</span>
             <ArrowRight
               className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
               aria-hidden="true"

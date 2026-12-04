@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero, Section } from "@/components/layout/PageLayout";
-import { CONTACT_EMAIL } from "@/data/site-content";
+import {
+  CONTACT_EMAIL,
+  WHATSAPP_NUMBER,
+  WHATSAPP_URL,
+} from "@/data/site-content";
 
 export const metadata: Metadata = {
   title: "Terms of Use & Service Terms",
@@ -68,7 +72,7 @@ const TERMS_SECTIONS: TermsSection[] = [
     tocLabel: "Enquiries and proposals",
     title: "4. Enquiries, estimates and proposals",
     paragraphs: [
-      "Submitting a contact form, project enquiry, message, or other communication through this website or related practice channels does not automatically create a client relationship, partnership, or retainer, nor does it require Archex to accept an engagement.",
+      "Submitting a website enquiry form, email, WhatsApp message, or other communication through this website or related practice channels does not automatically create a client relationship, partnership, or retainer, nor does it require Archex to accept an engagement.",
       "Any preliminary discussion, indicative estimate, or website information is subject to further assessment. Before work begins, the parties must agree in writing on the applicable project scope, deliverables, fees, timelines, assumptions and responsibilities through a mutually accepted agreement.",
       "A proposal or estimate is not binding beyond the period and conditions expressly stated in it.",
     ],
@@ -130,7 +134,7 @@ const TERMS_SECTIONS: TermsSection[] = [
     tocLabel: "Intellectual property",
     title: "8. Intellectual property and ownership",
     paragraphs: [
-      "Ownership and permitted use of project deliverables should be expressly defined in the applicable project agreement. That agreement should distinguish between:",
+      "Unless otherwise specified in the applicable project agreement, clients receive 100% ownership of custom deliverables and source code built specifically for their project upon agreed handover and payment. The agreement should clearly distinguish between:",
     ],
     bullets: [
       "Custom deliverables created specifically for the client.",
@@ -272,7 +276,7 @@ export default function TermsPage() {
             <span className="text-aqua-splash">service terms</span>
           </h1>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] font-medium text-white/75">
-            <span>Revision date: 4 December 2026</span>
+            <span>Revision date: 5 December 2026</span>
             <span aria-hidden="true" className="text-white/30">
               ·
             </span>
@@ -410,8 +414,17 @@ export default function TermsPage() {
                     className="font-semibold text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
                   >
                     {CONTACT_EMAIL}
-                  </a>{" "}
-                  or through our central contact page at{" "}
+                  </a>
+                  , message on WhatsApp at{" "}
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
+                  >
+                    {WHATSAPP_NUMBER}
+                  </a>
+                  , or reach us through our contact page at{" "}
                   <Link
                     href="/contact"
                     className="inline-flex items-center gap-1 font-semibold text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"

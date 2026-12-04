@@ -7,6 +7,7 @@ import { TechStackMarquee } from "@/components/TechStackMarquee";
 import { ServicesHoverDeck } from "@/components/ServicesHoverDeck";
 import { AboutStudioSection } from "@/components/AboutStudioSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Reveal } from "@/components/motion/Reveal";
 import { CONTACT_EMAIL } from "@/data/site-content";
 
@@ -113,6 +114,8 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      <FloatingWhatsApp />
     </>
   );
 }

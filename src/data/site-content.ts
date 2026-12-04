@@ -5,6 +5,9 @@ export const NAV_LINKS = [
 ] as const;
 
 export const CONTACT_EMAIL = "hello@archexweb.in";
+export const WHATSAPP_NUMBER = "+91 79084 20848";
+export const WHATSAPP_URL =
+  "https://wa.me/917908420848?text=Hi%20Kaif%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20Archex%20Craft.";
 
 export const FAQ_ITEMS = [
   {

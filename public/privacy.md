@@ -1,6 +1,6 @@
 # Privacy Policy — Archex Craft
 
-URL: https://archexweb.in/privacy
+URL: https://craft.archexweb.in/privacy
 Revision Date: 5 December 2026
 
 > How Archex Craft handles website and enquiry information across the Archex ecosystem.
@@ -8,12 +8,16 @@ Revision Date: 5 December 2026
 ## Key Summary
 
 1. **Information We Collect**:
-   - **Information you provide**: Name, work email address, company/organization name, project service type and description, optional preferences (budget, start date, contact method), and enquiry consent confirmation.
+   - **Information you provide**: Service category selected, your name, email address, and optional short project description (up to 500 characters in the web enquiry form), plus details you share directly via email or WhatsApp.
    - **Technical information**: Limited hosting/delivery/security logs such as IP address, browser/device info, requested pages, timestamps, and diagnostics.
-   - **Third-party services**: External links are governed by their respective privacy policies.
-2. **How We Use Information**: Responding to enquiries, project communication, website operation, security and abuse prevention, and business administration.
-3. **Sensitive Information**: Do not submit passwords, authentication credentials, payment card data, or confidential production data via general enquiry forms.
+2. **Storage & Processing**:
+   - **Formspree**: Processes and routes submissions from our website project enquiry form.
+   - **Email & WhatsApp**: Direct communications to `hello@archexweb.in` or WhatsApp (`+91 79084 20848`) are handled by our email provider and WhatsApp (Meta Platforms).
+   - **Hosting & Edge Infrastructure**: Website hosting and delivery providers process limited technical request logs.
+3. **Sensitive Information**: Do not submit passwords, authentication credentials, payment card data, or confidential production data via general enquiry forms or messaging channels.
 4. **Privacy Requests & Grievances**:
    - **Operating Individual**: Kaif (Sole Founder & Operator, Archex)
    - **Location**: West Bengal, India
-   - **Contact**: hello@archexweb.in or https://archexweb.in/contact
+   - **Email**: hello@archexweb.in
+   - **WhatsApp**: +91 79084 20848
+   - **Web Form**: https://craft.archexweb.in/contact
