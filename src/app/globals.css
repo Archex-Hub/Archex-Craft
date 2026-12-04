@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+/*
+ * Vankis Webfont (Zeenesia Studio)
+ * Place licensed .woff2 files in /public/fonts/ and uncomment the url() sources below.
+ */
+@font-face {
+  font-family: "Vankis";
+  src: local("Vankis Regular"), local("Vankis");
+  /* src: url("/fonts/Vankis-Regular.woff2") format("woff2"); */
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vankis";
+  src: local("Vankis Medium");
+  /* src: url("/fonts/Vankis-Medium.woff2") format("woff2"); */
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vankis";
+  src: local("Vankis SemiBold"), local("Vankis Semi Bold");
+  /* src: url("/fonts/Vankis-SemiBold.woff2") format("woff2"); */
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Vankis";
+  src: local("Vankis Bold");
+  /* src: url("/fonts/Vankis-Bold.woff2") format("woff2"); */
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Polished Aubergine & Vermilion Coral Palette */
+  --midnight-teal: #140B1C;
+  --deep-ocean: #2D163D;
+  --aqua-splash: #FF5A3D;
+  --ocean-teal: #D93848;
+  --ice-mist: #F3E8EE;
+  --soft-white: #FAF7F5;
+  --slate-muted: #6B5B6E;
+  --mist-border: #E5D8E0;
+  --dark-surface: #23142E;
+  --pure-white: #FFFFFF;
+}
+
+@theme inline {
+  --color-midnight-teal: var(--midnight-teal);
+  --color-deep-ocean: var(--deep-ocean);
+  --color-aqua-splash: var(--aqua-splash);
+  --color-ocean-teal: var(--ocean-teal);
+  --color-ice-mist: var(--ice-mist);
+  --color-soft-white: var(--soft-white);
+  --color-slate-muted: var(--slate-muted);
+  --color-mist-border: var(--mist-border);
+  --color-dark-surface: var(--dark-surface);
+  --font-sans: "Vankis", var(--font-vankis-fallback), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Vankis", var(--font-vankis-fallback), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--midnight-teal);
+  color: var(--pure-white);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(255, 90, 61, 0.28);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--aqua-splash);
+  outline-offset: 3px;
+}
+
+/* Bold Aubergine & Coral Gradient System */
+.bg-hero-gradient {
+  background: linear-gradient(135deg, #120918 0%, #2B133B 46%, #5B1D40 82%, #8F2B3F 100%);
+}
+
+.bg-light-gradient {
+  background: linear-gradient(135deg, #FAF7F5 0%, #F4E7EC 52%, #EAD2DC 100%);
+}
+
+.bg-cta-gradient {
+  background: linear-gradient(135deg, #D93848 0%, #FF5A3D 55%, #FF845E 100%);
+}
+
+/* Restrained Glassmorphism */
+.glass-nav {
+  background: rgba(20, 11, 28, 0.94);
+  border: 1px solid rgba(255, 90, 61, 0.24);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 18px 42px rgba(10, 4, 15, 0.42), 0 0 28px rgba(255, 90, 61, 0.12);
+}
+
+.glass-dark {
+  background: rgba(20, 11, 28, 0.78);
+  border: 1px solid rgba(255, 130, 94, 0.24);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 48px rgba(10, 4, 15, 0.38), 0 0 36px rgba(255, 90, 61, 0.12);
+}
+
+.glass-dark-subtle {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 40px rgba(10, 4, 15, 0.26);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(217, 56, 72, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 14px 36px rgba(20, 11, 28, 0.06);
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 35s linear infinite;
+}
+
+.animate-marquee-left-slow {
+  animation: marquee-left 40s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 35s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-left-slow,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
+
+html[data-tab-hidden="true"] *,
+html[data-tab-hidden="true"] *::before,
+html[data-tab-hidden="true"] *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+@keyframes preloader-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes preloader-bar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-preloader-rise {
+  animation: preloader-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-preloader-bar {
+  transform-origin: left center;
+  animation: preloader-bar 1.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
