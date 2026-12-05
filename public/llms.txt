@@ -8,6 +8,7 @@ Archex Craft is an independently operated software engineering practice managed 
 
 - [Home (Markdown)](https://craft.archexweb.in/index.md): Studio promises, core capabilities, workflow, and FAQ.
 - [Services (Markdown)](https://craft.archexweb.in/services.md): Full catalogue of 19 capabilities, 3 engagement models, and engineering standards.
+- [Work (Markdown)](https://craft.archexweb.in/work.md): Selected concepts and Concept independent builds.
 - [About (Markdown)](https://craft.archexweb.in/about.md): Studio story, 4 guiding principles, 4-stage delivery process, and tech stack.
 - [Contact (Markdown)](https://craft.archexweb.in/contact.md): 4-step enquiry flow and direct email (`hello@archexweb.in`).
 - [Privacy Policy (Markdown)](https://craft.archexweb.in/privacy.md): Summary of data collection, usage, and privacy contact details.
@@ -17,6 +18,7 @@ Archex Craft is an independently operated software engineering practice managed 
 
 - [Home](https://craft.archexweb.in/)
 - [Services](https://craft.archexweb.in/services)
+- [Work](https://craft.archexweb.in/work)
 - [About](https://craft.archexweb.in/about)
 - [Contact](https://craft.archexweb.in/contact)
 - [Privacy Policy](https://craft.archexweb.in/privacy)

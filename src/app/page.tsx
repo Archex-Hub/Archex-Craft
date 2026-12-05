@@ -5,6 +5,7 @@ import { ServicesMarquee } from "@/components/ServicesMarquee";
 import { PromiseSection } from "@/components/PromiseSection";
 import { TechStackMarquee } from "@/components/TechStackMarquee";
 import { ServicesHoverDeck } from "@/components/ServicesHoverDeck";
+import { SelectedConceptsSection } from "@/components/SelectedConceptsSection";
 import { AboutStudioSection } from "@/components/AboutStudioSection";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -28,6 +29,9 @@ export default function HomePage() {
 
       {/* 03 · Services (5-card horizontal expanding hover deck) */}
       <ServicesHoverDeck />
+
+      {/* 03b · Selected Concepts (3 featured Concept builds) */}
+      <SelectedConceptsSection />
 
       {/* 04 · About (Behind the Build + Anatomy of Craft hybrid) */}
       <AboutStudioSection />

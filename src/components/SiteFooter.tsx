@@ -56,7 +56,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link
-                  href="/services#website-development"
+                  href="/work"
                   className="transition-colors hover:text-aqua-splash"
                 >
                   Selected Work
