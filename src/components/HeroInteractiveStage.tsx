@@ -138,7 +138,7 @@ export function HeroInteractiveStage() {
           </span>
         </h1>
 
-        <p className="mt-6 w-full text-[17px] font-normal leading-[1.65] text-white/90 drop-shadow-[0_2px_12px_rgba(12,4,18,0.6)] sm:text-[19px] lg:text-[21px]">
+        <p className="mt-6 hidden w-full text-[17px] font-normal leading-[1.65] text-white/90 drop-shadow-[0_2px_12px_rgba(12,4,18,0.6)] sm:block sm:text-[19px] lg:text-[21px]">
           Built directly with the engineers—clear pricing, fast delivery, and 100%
           ownership.
         </p>
@@ -204,7 +204,7 @@ export function HeroInteractiveStage() {
         </button>
 
         <a
-          href="#services"
+          href="#intro"
           className="inline-flex items-center gap-1.5 tracking-[0.12em] uppercase transition-colors hover:text-white"
         >
           <span>Scroll to explore</span>

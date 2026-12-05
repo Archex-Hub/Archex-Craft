@@ -82,8 +82,8 @@ export function AboutStudioSection() {
 
         {/* Asymmetric 12-Column Editorial + Interactive Sculpture Split */}
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-          {/* Left: Interactive Editorial Workflow Pipeline */}
-          <div className="min-w-0 lg:col-span-6">
+          {/* Left: Interactive Editorial Workflow Pipeline (hidden on mobile) */}
+          <div className="hidden min-w-0 lg:col-span-6 lg:block">
             <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-[24px] border border-mist-border bg-gradient-to-br from-white via-soft-white to-ice-mist/70 p-5 shadow-[0_18px_44px_rgba(20,11,28,0.05)] sm:p-8">
               {/* Subtle architectural inset frame */}
               <div

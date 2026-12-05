@@ -31,7 +31,7 @@ const PROMISES = [
 
 export function PromiseSection() {
   return (
-    <section className="relative w-full overflow-x-clip bg-soft-white py-6 text-midnight-teal sm:py-8 lg:py-12">
+    <section id="intro" className="relative w-full scroll-mt-20 overflow-x-clip bg-soft-white py-6 text-midnight-teal sm:py-8 lg:py-12">
       {/* Subtle Coral-to-Crimson accent line at top edge */}
       <div aria-hidden="true" className="section-top-accent" />
 
