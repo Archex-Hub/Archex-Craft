@@ -144,12 +144,12 @@ export function HeroInteractiveStage() {
         </p>
 
         {/* Crisp capability strip */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[14px] font-medium text-[#FFB8A8] sm:text-[15px]">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[15px] font-medium text-[#FFD1C7] sm:text-[16px] animate-hero-cue-breathe">
           {CORE_PILLARS.map((item, idx) => (
             <span key={item} className="inline-flex items-center gap-3">
               <span>{item}</span>
               {idx < CORE_PILLARS.length - 1 && (
-                <span aria-hidden="true" className="text-white/35">
+                <span aria-hidden="true" className="text-white/50">
                   ·
                 </span>
               )}
@@ -180,14 +180,14 @@ export function HeroInteractiveStage() {
       </div>
 
       {/* Bottom 3D Interactivity Toggle & Scroll Cue */}
-      <div className="relative z-30 mt-14 flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-white/80 sm:mt-16">
+      <div className="relative z-30 mt-14 flex flex-wrap items-center justify-center gap-5 text-[13px] font-medium text-white/95 sm:mt-16 sm:text-[14px]">
         <button
           type="button"
           aria-pressed={interactive3D}
           onClick={() => setInteractive3D((prev) => !prev)}
-          className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] transition-all duration-200 ${interactive3D
+          className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-[13px] transition-all duration-200 sm:text-[14px] animate-hero-cue-breathe ${interactive3D
             ? "border-aqua-splash bg-aqua-splash text-midnight-teal shadow-[0_0_24px_rgba(255,90,61,0.45)]"
-            : "border-white/20 bg-midnight-teal/85 text-white/85 hover:border-aqua-splash/60 hover:text-white"
+            : "border-white/25 bg-[#23122E]/90 text-white/95 hover:border-aqua-splash/70 hover:text-white"
             }`}
         >
           {interactive3D ? (
@@ -197,7 +197,7 @@ export function HeroInteractiveStage() {
             </>
           ) : (
             <>
-              <Move3d className="h-3.5 w-3.5 text-aqua-splash" aria-hidden="true" />
+              <Move3d className="h-4 w-4 text-aqua-splash" aria-hidden="true" />
               <span>Interact with 3D</span>
             </>
           )}
@@ -205,10 +205,10 @@ export function HeroInteractiveStage() {
 
         <a
           href="#intro"
-          className="inline-flex items-center gap-1.5 tracking-[0.12em] uppercase transition-colors hover:text-white"
+          className="inline-flex items-center gap-1.5 tracking-[0.12em] uppercase text-white/95 transition-colors hover:text-white animate-hero-cue-breathe"
         >
           <span>Scroll to explore</span>
-          <ArrowDown className="h-3.5 w-3.5 text-aqua-splash" aria-hidden="true" />
+          <ArrowDown className="h-4 w-4 text-aqua-splash" aria-hidden="true" />
         </a>
       </div>
     </section >

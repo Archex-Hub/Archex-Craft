@@ -301,9 +301,28 @@ html[data-tab-hidden="true"] *::after {
   animation: whatsapp-halo 3.6s ease-in-out infinite;
 }
 
+@keyframes hero-cue-breathe {
+  0%,
+  100% {
+    text-shadow:
+      0 2px 10px rgba(255, 90, 61, 0.25),
+      0 0 18px rgba(255, 158, 141, 0.14);
+  }
+  50% {
+    text-shadow:
+      0 2px 16px rgba(255, 90, 61, 0.55),
+      0 0 28px rgba(255, 158, 141, 0.34);
+  }
+}
+
+.animate-hero-cue-breathe {
+  animation: hero-cue-breathe 3.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-whatsapp-breathe,
-  .animate-whatsapp-halo {
+  .animate-whatsapp-halo,
+  .animate-hero-cue-breathe {
     animation: none;
   }
 }

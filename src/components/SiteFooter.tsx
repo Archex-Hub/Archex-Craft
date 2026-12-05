@@ -26,7 +26,7 @@ export function SiteFooter() {
             real business needs.
           </p>
 
-          <div className="mt-6 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-white/12 bg-dark-surface/75 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.15em]">
+          <div className="mt-6 hidden flex-wrap items-center gap-1.5 rounded-full border border-white/12 bg-dark-surface/75 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.15em] sm:inline-flex">
             <span className="text-white/80">Websites</span>
             <span className="text-white/30">/</span>
             <span className="text-white/80">Applications</span>
