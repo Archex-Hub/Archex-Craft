@@ -143,7 +143,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     title: "5. How we share information & internal practice handling",
     paragraphs: [
       "We do not sell personal information. Information submitted through this website is reviewed directly by the individual operator (Kaif).",
-      "Ecosystem Practice Handling: Submitting an enquiry does not broadcast your information across all Archex practices automatically. If your project enquiry specifically relates to brand identity, creative direction, or UI/UX, it may be handled under the Archex Studio practice. If it relates to go-to-market strategy, it may be evaluated for Archex GTM. Otherwise, technical engineering enquiries remain strictly confined to Archex Craft.",
+      "Ecosystem Practice Handling: Submitting an enquiry does not broadcast your information across all Archex practices automatically. If your project enquiry specifically relates to brand identity, creative direction, or UI/UX, it may be handled under the Archex Studio practice. Otherwise, technical engineering enquiries remain strictly confined to Archex Craft.",
       "We share information externally only in limited, necessary circumstances:",
     ],
     bullets: [
@@ -423,15 +423,6 @@ export default function PrivacyPage() {
                     className="font-medium text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
                   >
                     studio.archexweb.in
-                  </a>
-                  ), and Archex GTM (
-                  <a
-                    href="https://gtm.archexweb.in/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-ocean-teal underline underline-offset-4 hover:text-aqua-splash"
-                  >
-                    gtm.archexweb.in
                   </a>
                   ).
                 </p>
