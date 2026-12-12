@@ -43,12 +43,12 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
       {
         subtitle: "2.1 Information you provide",
         intro:
-        "When you submit our 4-step project enquiry form or contact us directly by email or WhatsApp, we may collect:",
+          "When you submit our project enquiry or Instant Quote form, or contact us directly by email or WhatsApp, we may collect:",
         bullets: [
-          "Project type: The service category you select (such as Website Development, Web Application, Custom Software, AI & Automation, Mobile App, E-commerce, or Not sure yet).",
-          "Identity information: Your name.",
-          "Contact information: Your email address (or phone number/profile details if you message us via WhatsApp).",
-          "Project summary: Any brief description, goal, or timeline you choose to share (up to 500 characters in the web enquiry form, or additional context shared over email or WhatsApp).",
+          "Project information: The project type, requirements, selected features, package, preliminary estimate, budget range, preferred timeline, business stage and any existing website URL you provide.",
+          "Identity information: Your name and, if provided, your business name.",
+          "Contact information: Your email address and phone or WhatsApp number, together with your preferred contact method.",
+          "Project summary and consent: The description you provide and your agreement to be contacted about the enquiry.",
         ],
         outro:
         "Please do not submit passwords, authentication credentials, payment card information, confidential production data or other sensitive information through general enquiry forms or messaging channels.",
@@ -121,7 +121,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
     bullets: [
       {
         label: "Formspree:",
-        text: "Processes and routes submissions from our website project enquiry form (Archex Craft — Project Enquiry) to our inbox.",
+        text: "Processes and routes submissions from our project enquiry and Instant Quote forms to our inbox. Quote submissions include the project details, calculated preliminary estimate and contact information you provide. Formspree may process and retain submissions according to its service and applicable settings.",
       },
       {
         label: "Email & WhatsApp:",

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowDown, Move3d, X } from "lucide-react";
+import { STARTING_PRICE, formatINR } from "@/data/pricing";
 
 const HeroPrismaticAtlas = dynamic(
   () => import("@/components/HeroPrismaticAtlas").then((mod) => mod.HeroPrismaticAtlas),
@@ -15,7 +16,6 @@ const CORE_PILLARS = [
   "Web Apps",
   "Custom Software",
   "AI & Automation",
-  "Mobile Apps",
   "E-commerce",
 ] as const;
 
@@ -134,7 +134,7 @@ export function HeroInteractiveStage() {
         <h1 className="mt-7 w-full text-[40px] font-bold leading-[1.04] tracking-[-0.025em] text-white drop-shadow-[0_6px_28px_rgba(12,4,18,0.65)] sm:text-[60px] lg:text-[78px] xl:text-[88px]">
           Websites, apps &amp; custom software.{" "}
           <span className="bg-gradient-to-r from-[#FF7A59] via-[#FF9E8D] to-white bg-clip-text text-transparent">
-            We&apos;ve got you covered.
+            Starting at {formatINR(STARTING_PRICE)}.
           </span>
         </h1>
 
@@ -160,22 +160,22 @@ export function HeroInteractiveStage() {
         {/* Unmistakable CTA Buttons */}
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/contact"
+            href="/quote"
             className="group inline-flex items-center gap-2 rounded-full bg-cta-gradient px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_10px_28px_rgba(255,90,61,0.32)] transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <span>Start a Project</span>
+            <span>Get an Instant Quote</span>
           </Link>
 
-          <a
-            href="#services"
+          <Link
+            href="/contact?need=Website%20Development"
             className="group inline-flex items-center gap-2 rounded-full border border-white/25 bg-midnight-teal/80 px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:border-aqua-splash/60 hover:bg-midnight-teal"
           >
-            <span>Explore Services</span>
+            <span>Tell Us About Your Project</span>
             <ArrowDown
               className="h-3.5 w-3.5 text-aqua-splash transition-transform duration-200 group-hover:translate-y-0.5"
               aria-hidden="true"
             />
-          </a>
+          </Link>
         </div>
       </div>
 

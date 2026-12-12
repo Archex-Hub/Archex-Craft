@@ -127,6 +127,14 @@ export function SiteFooter() {
                   Project Enquiry
                 </a>
               </li>
+              <li>
+                <Link
+                  href="/pricing"
+                  className="transition-colors hover:text-aqua-splash"
+                >
+                  Pricing
+                </Link>
+              </li>
             </ul>
           </div>
 

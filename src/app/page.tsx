@@ -7,6 +7,7 @@ import { TechStackMarquee } from "@/components/TechStackMarquee";
 import { ServicesHoverDeck } from "@/components/ServicesHoverDeck";
 import { SelectedConceptsSection } from "@/components/SelectedConceptsSection";
 import { AboutStudioSection } from "@/components/AboutStudioSection";
+import { PricingPreview } from "@/components/PricingPreview";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Reveal } from "@/components/motion/Reveal";
@@ -29,6 +30,8 @@ export default function HomePage() {
 
       {/* 03 · Services (5-card horizontal expanding hover deck) */}
       <ServicesHoverDeck />
+
+      <PricingPreview />
 
       {/* 03b · Selected Concepts (3 featured Concept builds) */}
       <SelectedConceptsSection />

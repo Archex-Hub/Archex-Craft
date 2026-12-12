@@ -1,5 +1,6 @@
 export const NAV_LINKS = [
   { label: "Services", href: "/services" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Work", href: "/work" },
   { label: "Contact", href: "/contact" },
   { label: "About", href: "/about" },
@@ -29,7 +30,7 @@ export const FAQ_ITEMS = [
   {
     question: "Do we own the code and design once it's finished?",
     answer:
-      "Yes. You own 100% of the source code, repositories, and assets we build for your project.",
+      "Custom deliverables are handed over after full payment, subject to third-party licences and the ownership terms in your project agreement.",
   },
   {
     question: "Do you provide support after launch?",

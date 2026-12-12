@@ -5,8 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import { CONTACT_EMAIL, ENQUIRY_NEEDS } from "@/data/site-content";
+import { FORMSPREE_ENDPOINT } from "@/data/forms";
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/moedkeal";
 const FORM_NAME = "Archex Craft — Project Enquiry";
 const TOTAL_STEPS = 4;
 const MAX_DETAILS_CHARS = 500;

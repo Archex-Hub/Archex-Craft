@@ -319,10 +319,59 @@ html[data-tab-hidden="true"] *::after {
   animation: hero-cue-breathe 3.6s ease-in-out infinite;
 }
 
+.footer-craft-highlight {
+  background-size: 300% 100%;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 36%,
+      rgba(255, 90, 61, 0.16) 42%,
+      rgba(255, 120, 96, 0.58) 47%,
+      rgba(255, 239, 232, 0.98) 50%,
+      rgba(255, 151, 128, 0.74) 53%,
+      rgba(255, 90, 61, 0.24) 59%,
+      transparent 66%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 28%,
+      rgba(255, 90, 61, 0.14) 44%,
+      rgba(255, 202, 190, 0.32) 50%,
+      rgba(255, 90, 61, 0.14) 56%,
+      transparent 72%
+    );
+  background-position: 90% 50%;
+  animation: footer-craft-horizontal-pulse 3.2s linear infinite;
+}
+
+@keyframes footer-craft-horizontal-pulse {
+  0% {
+    background-position: 90% 50%;
+    opacity: 0;
+    filter: brightness(0.9) saturate(1.05);
+  }
+  10% {
+    background-position: 82% 50%;
+    opacity: 0.85;
+    filter: brightness(1.18) saturate(1.3);
+  }
+  90% {
+    background-position: 18% 50%;
+    opacity: 0.85;
+    filter: brightness(1.18) saturate(1.3);
+  }
+  100% {
+    background-position: 10% 50%;
+    opacity: 0;
+    filter: brightness(0.9) saturate(1.05);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-whatsapp-breathe,
   .animate-whatsapp-halo,
-  .animate-hero-cue-breathe {
+  .animate-hero-cue-breathe,
+  .footer-craft-highlight {
     animation: none;
   }
 }
